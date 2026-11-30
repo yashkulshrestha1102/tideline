@@ -1,6 +1,5 @@
 import Hero from '@/components/sections/Hero';
 import Journey from '@/components/sections/Journey';
-import MarqueeBand from '@/components/sections/MarqueeBand';
 import Statement from '@/components/sections/Statement';
 import AiMatching from '@/components/sections/AiMatching';
 import AudienceSplit from '@/components/sections/AudienceSplit';
@@ -14,7 +13,6 @@ export default function HomePage() {
     <main>
       <Hero />
       <Journey />
-      <MarqueeBand />
       <Statement />
       <AiMatching />
       <AudienceSplit />

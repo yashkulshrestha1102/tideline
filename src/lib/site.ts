@@ -186,7 +186,7 @@ export const audience = {
 export const toolkit = {
   eyebrow: 'The founder toolkit',
   title: 'Everything the raise needs, *nothing* *it* *doesn’t.*',
-  text: 'Scroll sideways through the tools built into every Raisedesk workspace.',
+  text: 'Tools built into every Raisedesk workspace.',
   items: [
     { icon: 'video', title: 'Virtual pitch room', text: 'Interactive slides, live Q&A and page-by-page engagement analytics after every session.', tone: 'dark' },
     { icon: 'lock', title: 'Secure data room', text: 'Permissioned documents with watermarking, access logs and a real-time diligence checklist.', tone: 'light' },

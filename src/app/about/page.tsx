@@ -4,7 +4,6 @@ import Statement from '@/components/sections/Statement';
 import NumberBand from '@/components/page/NumberBand';
 import FeatureGrid from '@/components/page/FeatureGrid';
 import TeamGrid from '@/components/page/TeamGrid';
-import MarqueeBand from '@/components/sections/MarqueeBand';
 import CtaBand from '@/components/sections/CtaBand';
 import { aboutPage as p } from '@/lib/pages';
 
@@ -21,7 +20,6 @@ export default function AboutPage() {
       <NumberBand items={p.numbers} />
       <FeatureGrid {...p.values} dark />
       <TeamGrid team={p.team} />
-      <MarqueeBand />
       <CtaBand />
     </main>
   );

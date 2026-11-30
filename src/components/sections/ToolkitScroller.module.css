@@ -1,24 +1,12 @@
 .section {
   position: relative;
-  height: 320vh;
+  padding: clamp(90px, 10vw, 150px) var(--gutter);
   background:
     radial-gradient(ellipse 60% 50% at 80% 20%, rgba(14, 107, 98, 0.5), rgba(14, 107, 98, 0) 70%),
     linear-gradient(180deg, var(--deep-2) 0%, var(--deep-3) 100%);
   color: var(--on-deep);
 }
-.sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(30px, 5vh, 60px);
-  padding: calc(var(--nav-h) + 10px) 0 40px;
-}
 .head {
-  padding-inline: var(--gutter);
   max-width: 1320px;
   width: 100%;
   margin: 0 auto;
@@ -37,42 +25,15 @@
   font-size: 16px;
   color: var(--odm-4);
 }
-.progress {
-  margin-top: 22px;
-  width: 220px;
-  height: 2px;
-  background: rgba(158, 230, 210, 0.18);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.progress i {
-  display: block;
-  height: 100%;
-  background: #9ee6d2;
-  transform-origin: left;
-}
-.viewport {
-  padding-left: var(--gutter);
-}
-.track {
-  display: flex;
-  gap: 22px;
-  width: max-content;
-  will-change: transform;
-}
 .card {
   position: relative;
-  width: clamp(280px, 30vw, 400px);
-  min-height: clamp(300px, 42vh, 400px);
+  min-height: 320px;
   padding: 30px;
   border-radius: 28px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   transition: transform 0.5s var(--ease);
-}
-.card:hover {
-  transform: translateY(-8px);
 }
 .light {
   background: var(--surface);
@@ -127,30 +88,10 @@
   opacity: 0.35;
 }
 
-/* On phones: no pinning, a normal swipeable row */
-@media (max-width: 760px) {
-  .section {
-    height: auto;
-  }
-  .sticky {
-    position: relative;
-    height: auto;
-    padding: 90px 0 70px;
-  }
-  .viewport {
-    overflow-x: auto;
-    padding-bottom: 10px;
-    scroll-snap-type: x mandatory;
-  }
-  .track {
-    transform: none !important;
-    padding-right: var(--gutter);
-  }
-  .card {
-    scroll-snap-align: start;
-    width: 80vw;
-  }
-  .progress {
-    display: none;
-  }
+.grid {
+  max-width: 1320px;
+  margin: clamp(40px, 5vw, 64px) auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
 }
