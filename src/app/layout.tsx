@@ -16,16 +16,42 @@ const FONTS_URL =
   '&family=DM+Sans:wght@400;500;600;700' +
   '&display=swap';
 
+// Public address of the site, used for link previews (WhatsApp, LinkedIn, X, Slack…).
+// On Vercel this follows the production domain automatically; set NEXT_PUBLIC_SITE_URL to override.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:3000');
+
+const shareTitle = 'Raisedesk — Capital finds its direction';
+const shareText =
+  'AI-powered matching that connects ambitious founders with aligned investors. A product of Businezexcellence StartX LLP.';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   applicationName: 'Raisedesk',
   authors: [{ name: 'Businezexcellence StartX LLP' }],
   publisher: 'Businezexcellence StartX LLP',
   title: {
-    default: 'Raisedesk — Capital finds its direction',
+    default: shareTitle,
     template: '%s · Raisedesk',
   },
-  description:
-    'Raisedesk connects ambitious founders with aligned investors through the power of AI.',
+  description: shareText,
+  openGraph: {
+    type: 'website',
+    siteName: 'Raisedesk',
+    locale: 'en_IN',
+    title: shareTitle,
+    description: shareText,
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: shareTitle }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: shareTitle,
+    description: shareText,
+    images: ['/og-image.jpg'],
+  },
 };
 
 export const viewport: Viewport = {
