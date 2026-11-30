@@ -17,7 +17,6 @@ export const navGroups: NavGroup[] = [
       { label: 'How it works', href: '/platform#how-it-works' },
       { label: 'AI matching', href: '/platform#ai-matching' },
       { label: 'Security', href: '/platform#security' },
-      { label: 'Pricing', href: '/pricing' },
     ],
   },
   {
@@ -56,7 +55,6 @@ export const footerGroups: NavGroup[] = [
       { label: 'How it works', href: '/platform' },
       { label: 'AI matching', href: '/platform#ai-matching' },
       { label: 'Security', href: '/platform#security' },
-      { label: 'Pricing', href: '/pricing' },
     ],
   },
   {
@@ -190,9 +188,7 @@ export const toolkit = {
   items: [
     { icon: 'video', title: 'Virtual pitch room', text: 'Interactive slides, live Q&A and page-by-page engagement analytics after every session.', tone: 'dark' },
     { icon: 'lock', title: 'Secure data room', text: 'Permissioned documents with watermarking, access logs and a real-time diligence checklist.', tone: 'light' },
-    { icon: 'calc', title: 'Valuation calculator', text: 'Benchmark your pre-money against comparable rounds before the first call.', tone: 'light' },
     { icon: 'drop', title: 'Burn-rate analyzer', text: 'Runway, unit economics and the exact month you need the round to close.', tone: 'teal' },
-    { icon: 'layers', title: 'Scenario planner', text: 'Model dilution, hiring plans and growth curves across best, base and worst cases.', tone: 'light' },
     { icon: 'leaf', title: 'Impact & ESG tracker', text: 'Report the sustainability metrics investors increasingly ask for.', tone: 'dark' },
   ],
 } as const;
@@ -217,7 +213,6 @@ export const faq = {
     { q: 'How quickly will I see my first matches?', a: 'Most founders see a ranked shortlist within a day of completing their profile. Scores update automatically as you add metrics.' },
     { q: 'Are introductions really warm?', a: 'Yes. Investors opt in after seeing your summary, so every introduction starts with mutual interest rather than a cold email.' },
     { q: 'Is my data room secure?', a: 'Documents are permission-based, watermarked and access is logged. You can revoke any investor’s access at any time.' },
-    { q: 'What does it cost?', a: 'Founders can start free. Paid plans unlock unlimited introductions, the pitch room and advanced analytics — see the Pricing page for details.' },
   ],
 };
 

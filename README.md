@@ -4,7 +4,7 @@ A product of **Businezexcellence StartX LLP**.
 
 **Theme:** final dark theme (colours in `src/app/globals.css` → `:root`). Water ripple and designer cursor are always on.
 
-**Full website:** 12 pages, navigation, page transitions and scroll animations.
+**Full website:** 11 pages, navigation, page transitions and scroll animations.
 
 | Route | Page |
 |---|---|
@@ -13,7 +13,6 @@ A product of **Businezexcellence StartX LLP**.
 | `/founders` | Profile, pitch room, data room, toolkit |
 | `/investors` | Deal flow, thesis matching, diligence |
 | `/insights` | Filterable articles, reports, stories |
-| `/pricing` | Founder/investor plans, monthly/yearly toggle |
 | `/about` | Mission, values, numbers, team |
 | `/contact` | Contact form |
 | `/signin` | Sign-in screen |
@@ -39,7 +38,7 @@ src/
   components/
     layout/             Navbar, SmoothScroll
     sections/           Home page sections (Hero, Journey, AiMatching, Faq, CtaBand ...)
-    page/               Inner-page blocks (PageHero, FeatureRows, Timeline, PricingTable ...)
+    page/               Inner-page blocks (PageHero, FeatureRows, Timeline ...)
     forms/              ContactForm, SignInForm, MatchWizard
     ui/                 Icons, CountUp, TextEffects, ScrollMarquee, SpotlightCard, MockVisual
   lib/

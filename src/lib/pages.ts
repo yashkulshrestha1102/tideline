@@ -15,7 +15,7 @@ export const platformPage = {
     title: 'Fundraising, *engineered* for clarity.',
     text: 'From your first profile to a signed term sheet, every step of the raise lives in one calm, intelligent workspace.',
     primary: { label: 'Get matched', href: '/get-matched' },
-    secondary: { label: 'See pricing', href: '/pricing' },
+    secondary: { label: 'Talk to our team', href: '/contact' },
   },
   timeline: {
     eyebrow: 'How it works',
@@ -96,9 +96,7 @@ export const foundersPage = {
     title: 'Plan the raise like a *CFO.*',
     text: 'Financial tools built into every workspace.',
     items: [
-      { icon: 'calc', title: 'Valuation calculator', text: 'Benchmark your pre-money against comparable rounds.' },
       { icon: 'drop', title: 'Burn-rate analyzer', text: 'Runway, burn and the month your round must close.' },
-      { icon: 'layers', title: 'Scenario planner', text: 'Model dilution and hiring across best, base and worst cases.' },
       { icon: 'chart', title: 'Unit economics', text: 'CAC, LTV and payback in one clean view.' },
       { icon: 'leaf', title: 'ESG tracker', text: 'Report the impact metrics investors ask for.' },
       { icon: 'doc', title: 'Investor updates', text: 'Send polished monthly updates in minutes.' },
@@ -183,67 +181,6 @@ export const insightsPage = {
     { title: 'Seed funding report', period: '[Quarter, Year]', text: 'Round sizes, valuations and sector trends across early-stage deals.' },
     { title: 'Investor appetite index', period: '[Quarter, Year]', text: 'Which sectors and stages investors are prioritising right now.' },
     { title: 'Climate & impact capital', period: '[Year]', text: 'How ESG-focused capital is being deployed at the early stage.' },
-  ],
-};
-
-/* ===================== PRICING ===================== */
-export const pricingPage = {
-  hero: {
-    crumb: 'Pricing',
-    eyebrow: 'Pricing',
-    title: 'Simple plans, *serious* results.',
-    text: 'Start free and upgrade when your round is in motion. Replace the bracketed prices with your final pricing.',
-  },
-  founders: [
-    {
-      name: 'Starter',
-      monthly: 'Free',
-      yearly: 'Free',
-      note: 'For exploring your options',
-      features: ['Founder profile', 'Top 10 investor matches', '3 introductions per month', 'Basic data room'],
-      cta: 'Start free',
-    },
-    {
-      name: 'Growth',
-      monthly: '[₹X,XXX]',
-      yearly: '[₹X,XXX]',
-      note: 'For founders actively raising',
-      features: ['Unlimited matches', 'Unlimited introductions', 'Pitch room with analytics', 'Full data room', 'Founder toolkit'],
-      cta: 'Choose Growth',
-      popular: true,
-    },
-    {
-      name: 'Scale',
-      monthly: '[₹XX,XXX]',
-      yearly: '[₹XX,XXX]',
-      note: 'For larger rounds and teams',
-      features: ['Everything in Growth', 'Team seats', 'Priority matching', 'Dedicated raise advisor'],
-      cta: 'Choose Scale',
-    },
-  ],
-  investors: [
-    {
-      name: 'Angel',
-      monthly: '[₹X,XXX]',
-      yearly: '[₹X,XXX]',
-      note: 'For individual investors',
-      features: ['Thesis matching', 'Daily curated deal flow', 'Data room access', 'Saved lists'],
-      cta: 'Choose Angel',
-    },
-    {
-      name: 'Fund',
-      monthly: 'Custom',
-      yearly: 'Custom',
-      note: 'For funds and family offices',
-      features: ['Multiple theses', 'Partner seats & workflows', 'Diligence tracking', 'Exportable reports', 'API access'],
-      cta: 'Talk to sales',
-      popular: true,
-    },
-  ],
-  faq: [
-    { q: 'Can I change plans later?', a: 'Yes, you can upgrade or downgrade at any time. Changes apply from your next billing cycle.' },
-    { q: 'Do you take a success fee?', a: '[State your policy here — for example, no success fees on any plan.]' },
-    { q: 'Is there a discount for yearly billing?', a: '[State your yearly discount here.]' },
   ],
 };
 

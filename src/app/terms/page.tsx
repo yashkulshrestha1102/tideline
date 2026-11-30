@@ -9,7 +9,7 @@ const sections = [
   { title: 'Your account', body: 'Keep your login details secure and the information you provide accurate. You are responsible for activity under your account.' },
   { title: 'Content you share', body: 'You keep ownership of everything you upload. You grant us a limited licence to host and display it only as needed to run the service for you.' },
   { title: 'Acceptable use', body: 'Do not misuse the platform, misrepresent yourself or your company, scrape data, or share another user’s confidential information without permission.' },
-  { title: 'Fees', body: 'Paid plans are billed as described on the Pricing page. [Add your refund and cancellation terms.]' },
+  { title: 'Fees', body: '[Add your fees, refund and cancellation terms here if you charge for the service.]' },
   { title: 'Liability', body: 'The service is provided “as is”. To the extent permitted by law, our liability is limited to the fees you paid in the 12 months before a claim.' },
   { title: 'Governing law', body: 'These terms are governed by the laws of India. Courts at [City] have exclusive jurisdiction.' },
 ];
