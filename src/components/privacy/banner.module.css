@@ -1,47 +1,68 @@
-.wrap {
+/* Full-width bottom consent bar (same layout as the DPDPA site, Raisedesk colours) */
+.bar {
   position: fixed;
-  left: 24px;
-  bottom: 24px;
-  z-index: 9000;
-  width: min(480px, calc(100vw - 32px));
-  max-height: calc(100vh - 48px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  max-height: 85vh;
   overflow-y: auto;
-  padding: 24px;
-  border-radius: 22px;
-  border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent);
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--teal) 45%, transparent);
+  background: rgba(5, 8, 7, 0.95);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 -24px 60px -20px rgba(0, 0, 0, 0.8);
   color: var(--ink-2);
+  padding: 18px 24px;
 }
-.top {
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 18px 32px;
+}
+.text {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  min-width: 0;
+}
+.shield {
+  flex: none;
+  margin-top: 2px;
+  color: var(--mint);
+}
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
 }
 .title {
   margin: 0;
-  font: 600 18px var(--f-sans);
+  font: 600 15px var(--f-sans);
   color: var(--ink);
 }
 .langs {
-  display: flex;
-  gap: 4px;
-  padding: 3px;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
   border-radius: 999px;
   border: 1px solid var(--line);
 }
 .langs button {
-  min-width: 38px;
-  height: 28px;
-  padding: 0 10px;
+  min-width: 34px;
+  height: 24px;
+  padding: 0 8px;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--muted);
-  font: 600 12.5px var(--f-sans);
+  font: 600 11.5px var(--f-sans);
   cursor: pointer;
 }
 .langs .langOn {
@@ -49,66 +70,126 @@
   color: #06120f;
 }
 .body {
-  margin: 12px 0 0;
-  font-size: 14px;
+  margin: 6px 0 0;
+  max-width: 760px;
+  font-size: 13px;
   line-height: 1.65;
   color: var(--muted);
 }
-.purposes {
-  margin-top: 16px;
-  display: grid;
+.body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.body a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.buttons {
+  flex: none;
+  display: flex;
   gap: 10px;
 }
-.purpose {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 14px 16px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 50%, transparent);
-  cursor: default;
-}
-label.purpose {
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(234, 246, 241, 0.25);
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 14px var(--f-sans);
+  white-space: nowrap;
   cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, filter 0.25s;
 }
-.purpose b {
-  font-size: 14.5px;
+.btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(234, 246, 241, 0.45);
+}
+.btnPrimary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #2ba58c, #1d8a74);
+  color: #f6fbf8;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -12px rgba(43, 165, 140, 0.7);
+}
+.btnPrimary:hover {
+  background: linear-gradient(135deg, #2ba58c, #1d8a74);
+  border-color: transparent;
+  filter: brightness(1.12);
+}
+
+/* preferences panel */
+.prefs {
+  overflow: hidden;
+}
+.prefsTitle {
+  margin: 16px 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font: 600 14px var(--f-sans);
   color: var(--ink);
 }
-.purpose p {
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+label.card {
+  cursor: pointer;
+}
+.cardIcon {
+  flex: none;
+  color: var(--mint);
+  margin-top: 1px;
+}
+.green {
+  color: #5fd3a5;
+}
+.cardText {
+  flex: 1;
+  min-width: 0;
+}
+.cardText b {
+  font-size: 14px;
+  color: var(--ink);
+}
+.cardText p {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.55;
   color: var(--muted);
 }
 .always {
   flex: none;
-  font-size: 11.5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(95, 211, 165, 0.16);
+  color: #8fe3c1;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--mint);
-  padding-top: 2px;
-}
-.switchWrap {
-  flex: none;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-}
-.switchWrap small {
-  font-size: 11px;
-  color: var(--subtle);
 }
 .switch {
+  flex: none;
   appearance: none;
   width: 44px;
   height: 24px;
   margin: 0;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--ink-2) 22%, transparent);
+  background: #4a5250;
   position: relative;
   cursor: pointer;
   transition: background 0.25s;
@@ -116,10 +197,10 @@ label.purpose {
 .switch::after {
   content: '';
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 18px;
-  height: 18px;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: #fff;
   transition: transform 0.25s var(--ease);
@@ -134,77 +215,81 @@ label.purpose {
   outline: 2px solid var(--mint);
   outline-offset: 2px;
 }
-.actions {
-  margin-top: 18px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+.saveRow {
+  margin: 14px 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
 }
-.btn {
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--ink-2) 30%, transparent);
-  background: color-mix(in srgb, var(--ink-2) 8%, transparent);
-  color: var(--ink);
-  font: 600 14px var(--f-sans);
-  cursor: pointer;
-  transition: background 0.25s, border-color 0.25s;
-}
-.btn:hover {
-  border-color: var(--mint);
-  background: color-mix(in srgb, var(--teal) 18%, transparent);
-}
-.btnSolid,
-.btnText {
-  grid-column: 1 / -1;
-}
-.btnSolid {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: #06120f;
-}
-.btnSolid:hover {
-  background: var(--mint);
-}
-.btnText {
-  border-color: transparent;
-  background: transparent;
-  color: var(--mint);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  min-height: 34px;
-}
-.btnText:hover {
-  background: transparent;
-  border-color: transparent;
-}
-.foot {
-  margin: 14px 0 0;
+.receipt {
   font-size: 12px;
-  line-height: 1.6;
   color: var(--subtle);
 }
-.foot a {
-  color: var(--mint);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.receiptLine {
-  display: block;
-  margin-top: 6px;
-}
-.receiptLine code {
-  font-size: 11.5px;
+.receipt code {
   color: var(--ink-2);
 }
 
-@media (max-width: 520px) {
-  .wrap {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    width: auto;
-    padding: 20px;
+/* floating "Privacy settings" button that stays after a choice */
+.floating {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 246, 241, 0.25);
+  background: rgba(5, 8, 7, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink-2);
+  font: 500 14px var(--f-sans);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s;
+}
+.floating svg {
+  color: var(--mint);
+}
+.floating:hover {
+  border-color: var(--mint);
+  background: rgba(20, 27, 26, 0.95);
+}
+
+@media (max-width: 1000px) {
+  .main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .buttons {
+    flex-wrap: wrap;
+  }
+  .buttons .btn {
+    flex: 1 1 180px;
+  }
+}
+@media (max-width: 640px) {
+  .bar {
+    padding: 16px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .buttons .btn {
+    flex-basis: 100%;
+  }
+  .floating {
+    left: 14px;
+    bottom: 14px;
+    min-height: 42px;
+    font-size: 13px;
+  }
+  .saveRow .btn {
+    width: 100%;
   }
 }
