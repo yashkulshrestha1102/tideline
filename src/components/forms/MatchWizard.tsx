@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Icon } from '@/components/ui/Icons';
+import ConsentFields, { consentError, emptyConsent } from '@/components/privacy/ConsentFields';
+import { makeConsentRecord, type Purpose } from '@/lib/privacy';
 import f from './forms.module.css';
 import styles from './MatchWizard.module.css';
 
@@ -35,6 +37,7 @@ export default function MatchWizard() {
   const [d, setD] = useState<Data>(empty);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
+  const [consent, setConsent] = useState(emptyConsent);
 
   const isFounder = d.role !== 'investor';
   const toggle = (k: 'sectors' | 'regions', v: string) =>
@@ -46,6 +49,7 @@ export default function MatchWizard() {
       return isFounder ? 'Add your company name, stage and at least one sector.' : 'Add your fund name, stages and at least one sector.';
     if (step === 2 && (!d.ticket || d.regions.length === 0)) return 'Choose a ticket size and at least one region.';
     if (step === 3 && (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email))) return 'Please add your name and a valid email.';
+    if (step === 3) return consentError(consent);
     return '';
   };
 
@@ -54,7 +58,12 @@ export default function MatchWizard() {
     setError(err);
     if (err) return;
     if (step === STEPS.length - 1) {
-      // TODO: send `d` to your backend here, e.g. fetch('/api/match', { method: 'POST', body: JSON.stringify(d) })
+      // Proof of consent (DPDP Act s.6(10)): one entry per purpose the user ticked.
+      const ids: Purpose['id'][] = consent.insights ? ['matching', 'insights'] : ['matching'];
+      const consentRecord = makeConsentRecord(ids, '/get-matched');
+      // TODO: send `d` and `consentRecord` to your backend here, e.g.
+      // fetch('/api/match', { method: 'POST', body: JSON.stringify({ ...d, consentRecord }) })
+      void consentRecord;
       setDone(true);
       return;
     }
@@ -181,8 +190,11 @@ export default function MatchWizard() {
                             <input className={f.input} type="email" value={d.email} autoComplete="email" onChange={(e) => setD((s) => ({ ...s, email: e.target.value }))} />
                           </label>
                         </div>
+                        <div style={{ marginTop: 22 }}>
+                          <ConsentFields purpose="matching" value={consent} onChange={setConsent} offerInsights idPrefix="match" />
+                        </div>
                         <p className={styles.legal}>
-                          By continuing you agree to our <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy policy</Link>.
+                          By continuing you also accept our <Link href="/terms">Terms of use</Link>.
                         </p>
                       </>
                     )}

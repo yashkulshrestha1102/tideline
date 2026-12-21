@@ -7,6 +7,7 @@ import { useLenis } from 'lenis/react';
 import { brand, footerGroups } from '@/lib/site';
 import { ArrowRight, Icon } from '@/components/ui/Icons';
 import Logo from '@/components/ui/Logo';
+import { makeConsentRecord } from '@/lib/privacy';
 import styles from './Footer.module.css';
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -15,6 +16,8 @@ export default function Footer() {
   const lenis = useLenis();
   const [email, setEmail] = useState('');
   const [joined, setJoined] = useState(false);
+  const [agree, setAgree] = useState(false);
+  const [newsError, setNewsError] = useState('');
   const letters = brand.name.toUpperCase().split('');
 
   return (
@@ -33,7 +36,14 @@ export default function Footer() {
               className={styles.news}
               onSubmit={(e) => {
                 e.preventDefault();
-                if (email.includes('@')) setJoined(true);
+                if (!/^\S+@\S+\.\S+$/.test(email)) return setNewsError('Please enter a valid email address.');
+                if (!agree) return setNewsError('Please tick the box to give your consent.');
+                setNewsError('');
+                // Proof of consent (DPDP Act s.6(10)) — send with the subscription.
+                const consentRecord = makeConsentRecord(['insights'], 'footer');
+                // TODO: send { email, consentRecord } to your email service.
+                void consentRecord;
+                setJoined(true);
               }}
             >
               <label htmlFor="footer-email" className={styles.newsLabel}>
@@ -56,6 +66,16 @@ export default function Footer() {
                   </button>
                 </div>
               )}
+              {!joined && (
+                <label className={styles.newsConsent}>
+                  <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+                  <span>
+                    I am 18+ and agree to receive this monthly email as described in the{' '}
+                    <Link href="/consent-notice">Consent Notice</Link>. I can unsubscribe at any time.
+                  </span>
+                </label>
+              )}
+              {newsError && <p className={styles.newsError} role="alert">{newsError}</p>}
             </form>
           </div>
 

@@ -104,6 +104,10 @@ export default function SignInForm() {
           <button type="submit" className={`btn btn-primary ${f.submit}`} disabled={loading}>
             {loading ? 'Signing in…' : 'Sign in'} <ArrowRight className="arrow" />
           </button>
+          <p className={styles.privacyNote}>
+            We use your email and password only to sign you in securely. See our{' '}
+            <Link href="/privacy">Privacy policy</Link> and <Link href="/your-rights">Your data rights</Link>.
+          </p>
         </form>
       </motion.div>
     </section>

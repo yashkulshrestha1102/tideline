@@ -1,16 +1,128 @@
 import type { Metadata } from 'next';
-import LegalPage from '@/components/page/LegalPage';
+import Link from 'next/link';
+import LegalPage, { type LegalSection } from '@/components/page/LegalPage';
+import { GrievanceCard, ProcessorTable, PurposeList } from '@/components/privacy/PrivacyBlocks';
+import { NOTICE_EFFECTIVE, board, fiduciary, grievanceOfficer as g } from '@/lib/privacy';
 
-export const metadata: Metadata = { title: 'Privacy policy' };
+export const metadata: Metadata = {
+  title: 'Privacy policy',
+  description:
+    'How Raisedesk, a product of Businezexcellence StartX LLP, collects, uses, keeps and protects personal data under India’s Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025.',
+  alternates: { canonical: '/privacy' },
+};
 
-const sections = [
-  { title: 'Who we are', body: 'Businezexcellence StartX LLP ("Raisedesk", "we", "us") operates this website and platform. This policy explains how we collect, use and protect personal data.' },
-  { title: 'Data we collect', body: 'Account details (name, email, company), profile information you provide for matching, documents you upload to a data room, and usage data such as pages visited and device information.' },
-  { title: 'How we use data', body: 'To create and maintain your account, compute match scores, arrange introductions you approve, operate the pitch and data rooms, improve the service and communicate with you.' },
-  { title: 'Sharing', body: 'Investors and founders only see the information you choose to share. We use trusted service providers (hosting, email, analytics) under contract, and never sell personal data.' },
-  { title: 'Your rights', body: 'You may access, correct, export or delete your data and withdraw consent at any time, in line with applicable law including India’s Digital Personal Data Protection Act, 2023. Contact [privacy@yourdomain.com].' },
-  { title: 'Security & retention', body: 'Data is encrypted in transit and at rest and access is logged. We keep data only as long as needed for the purposes above or as required by law.' },
-  { title: 'Contact', body: 'Questions or grievances: [Grievance officer name], [privacy@yourdomain.com], [registered address].' },
+const sections: LegalSection[] = [
+  {
+    title: 'Who we are',
+    body: `${fiduciary.product} is a product of ${fiduciary.name} (“we”, “us”). For the personal data described in this policy we are the Data Fiduciary under the Digital Personal Data Protection Act, 2023 (“DPDP Act”) and the Digital Personal Data Protection Rules, 2025 (“DPDP Rules”). This policy explains what we collect, why, how long we keep it, who we share it with and how you can use your rights.`,
+  },
+  {
+    title: 'What we collect and why',
+    body: 'We collect only the data needed for each purpose below, and we ask for your consent for each purpose separately. Nothing is collected until you submit a form, except the basic server logs every website needs to work securely.',
+    content: <PurposeList />,
+  },
+  {
+    title: 'Consent',
+    bullets: [
+      'Every form shows a clear, unticked consent checkbox for its specific purpose. We never use pre-ticked boxes, and we never treat simply using the website as consent.',
+      'Optional purposes, such as the monthly newsletter, have their own separate checkbox. Saying no to them does not stop you from using Raisedesk.',
+      'Before you consent you can read our Consent Notice in English or in any of the 22 languages of the Eighth Schedule to the Constitution.',
+      'We keep a record of each consent: the notice version, the purposes, and the date and time, so that we can show how and when you consented (Section 6(10)).',
+    ],
+    content: (
+      <p>
+        Read the <Link href="/consent-notice">Consent Notice</Link> in your language.
+      </p>
+    ),
+  },
+  {
+    title: 'Withdrawing consent',
+    body: 'You can withdraw any consent at any time, and it is as easy as giving it. Use the request form on our Your data rights page, email our Grievance Officer, or use the unsubscribe link in any newsletter. Once you withdraw, we stop processing your data for that purpose within a reasonable time and delete it unless the law requires us to keep it. Withdrawal does not affect processing that happened before it.',
+    content: (
+      <p>
+        <Link href="/your-rights">Withdraw consent or make a request →</Link>
+      </p>
+    ),
+  },
+  {
+    title: 'Your rights',
+    bullets: [
+      'Access (Section 11): a summary of your personal data, the processing we do, and the identities of the Data Fiduciaries and Data Processors we have shared it with, with a description of what was shared.',
+      'Correction and erasure (Section 12): correct, complete or update your data, or ask us to erase data we no longer need.',
+      'Grievance redressal (Section 13): a quick way to raise a complaint with our Grievance Officer.',
+      'Nomination (Section 14): name another person to exercise your rights if you die or become unable to.',
+    ],
+    content: (
+      <p>
+        Make a request on the <Link href="/your-rights">Your data rights</Link> page. We may ask you to confirm your identity before acting, so that we never hand your data to someone else.
+      </p>
+    ),
+  },
+  {
+    title: 'Who we share data with',
+    body: 'We never sell personal data and we do not share it for advertising. Introductions between founders and investors happen only after you approve them, and then only the profile details you choose to share are sent. We use the Data Processors below under written contracts that require them to protect the data and use it only on our instructions (Section 8(2)). We may also disclose data where a law or a lawful order of a court or government authority requires it.',
+    content: <ProcessorTable />,
+  },
+  {
+    title: 'Data outside India',
+    body: 'Some of our processors store or handle data on servers outside India. We transfer personal data outside India only as permitted by Section 16 of the DPDP Act and never to a country the Central Government has restricted.',
+  },
+  {
+    title: 'Cookies and tracking',
+    body: 'Raisedesk does not use advertising cookies, analytics trackers or tracking pixels, and we do not build profiles of visitors. The site sets no non-essential cookies, so there is nothing to accept or reject. If we ever add analytics, we will update this policy and ask for your consent first.',
+  },
+  {
+    title: 'How long we keep data',
+    bullets: [
+      'We keep each kind of data only as long as its purpose needs, as listed in “What we collect and why”.',
+      'If an account or matching profile is inactive for 3 years, we erase it, and we email you at least 48 hours before we do so that you can log in or contact us to keep it (Rule 8).',
+      'We keep logs of processing, and related traffic data, for at least 1 year as required by Rule 8(3), and then delete them.',
+      'When a retention period ends, we delete the data or make it permanently anonymous, unless a law requires us to keep it longer.',
+    ],
+  },
+  {
+    title: 'How we protect data',
+    bullets: [
+      'Encryption of data in transit (HTTPS) and, for stored data, at rest.',
+      'Access limited to the people who need it, with access logs.',
+      'Logs and monitoring so that we can detect, investigate and fix unauthorised access.',
+      'Backups and the ability to continue processing if data is lost or damaged.',
+      'Contracts with every Data Processor that require the same safeguards (Rule 6).',
+    ],
+  },
+  {
+    title: 'If there is a data breach',
+    body: 'If a personal data breach affects you, we will tell you without delay, in plain language, what happened, what it may mean for you, what we are doing about it, the steps you can take, and whom to contact. We will also report the breach to the Data Protection Board of India within the time the DPDP Rules require (Rule 7).',
+  },
+  {
+    title: 'Children',
+    body: 'Raisedesk is meant only for adults. You must be at least 18 years old to use our forms or create an account, and every form asks you to confirm this. We do not knowingly process the personal data of children. If you believe a child has given us their data, please contact our Grievance Officer and we will delete it.',
+  },
+  {
+    title: 'Your duties',
+    body: 'Under Section 15 of the DPDP Act, please give us accurate information, do not impersonate anyone, do not hide material information, and do not file false or frivolous grievances.',
+  },
+  {
+    title: 'Grievance Officer',
+    body: 'If you have a question or complaint about how we handle your personal data, contact our Grievance Officer. Please contact us first, so that we can fix the problem quickly.',
+    content: <GrievanceCard />,
+  },
+  {
+    title: 'Complaint to the Data Protection Board',
+    content: (
+      <p>
+        If you are not satisfied with our response, or we do not resolve your grievance within the time above, you may complain to the{' '}
+        <a href={board.url} target="_blank" rel="noreferrer">
+          {board.name}
+        </a>{' '}
+        after using our grievance process, as provided in Section 13(3) of the DPDP Act.
+      </p>
+    ),
+  },
+  {
+    title: 'Changes to this policy',
+    body: `This version is effective from ${NOTICE_EFFECTIVE}. If we change how we use your data in a significant way, we will update this page and the Consent Notice, change the date, and where the law requires, ask for your consent again. Contact: ${g.email}.`,
+  },
 ];
 
 export default function PrivacyPage() {
@@ -18,9 +130,10 @@ export default function PrivacyPage() {
     <LegalPage
       crumb="Privacy policy"
       title="Privacy *policy.*"
-      updated="[Date]"
-      intro="How Raisedesk collects, uses and protects your personal data."
+      updated={NOTICE_EFFECTIVE}
+      intro="How Raisedesk collects, uses, keeps and protects your personal data, and how to use your rights under India’s Digital Personal Data Protection Act, 2023."
       sections={sections}
+      note={null}
     />
   );
 }

@@ -77,6 +77,9 @@ export const footerGroups: NavGroup[] = [
     label: 'Legal',
     items: [
       { label: 'Privacy policy', href: '/privacy' },
+      { label: 'Consent notice', href: '/consent-notice' },
+      { label: 'Your data rights', href: '/your-rights' },
+      { label: 'Grievance officer', href: '/your-rights#grievance' },
       { label: 'Terms of use', href: '/terms' },
     ],
   },

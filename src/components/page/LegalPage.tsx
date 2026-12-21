@@ -4,9 +4,16 @@ import { motion } from 'framer-motion';
 import PageHero from './PageHero';
 import styles from './LegalPage.module.css';
 
-export type LegalSection = { title: string; body: string };
+export type LegalSection = {
+  title: string;
+  body?: string;
+  bullets?: readonly string[];
+  content?: React.ReactNode;
+};
 
-export default function LegalPage({ crumb, title, updated, intro, sections }: {
+export default function LegalPage({ crumb, title, updated, intro, sections, note = 'This page is a starting template. Have it reviewed by your legal adviser before publishing.', children }: {
+  note?: string | null;
+  children?: React.ReactNode;
   crumb: string;
   title: string;
   updated: string;
@@ -41,12 +48,19 @@ export default function LegalPage({ crumb, title, updated, intro, sections }: {
                   <span>{String(i + 1).padStart(2, '0')}</span>
                   {s.title}
                 </h2>
-                <p>{s.body}</p>
+                {s.body && <p>{s.body}</p>}
+                {s.bullets && (
+                  <ul className={styles.bullets}>
+                    {s.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                )}
+                {s.content}
               </motion.article>
             ))}
-            <p className={styles.note}>
-              This page is a starting template. Have it reviewed by your legal adviser before publishing.
-            </p>
+            {children}
+            {note && <p className={styles.note}>{note}</p>}
           </div>
         </div>
       </section>

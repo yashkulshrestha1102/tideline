@@ -82,3 +82,24 @@
     top: 0;
   }
 }
+
+/* Rich legal content */
+.bullets {
+  margin: 14px 0 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+.bullets li {
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.bullets li::marker {
+  color: var(--mint);
+}
+.block a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

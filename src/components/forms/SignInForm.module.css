@@ -137,3 +137,14 @@
     min-height: 260px;
   }
 }
+.privacyNote {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--subtle);
+}
+.privacyNote a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

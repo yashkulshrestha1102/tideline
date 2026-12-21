@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Icon } from '@/components/ui/Icons';
+import ConsentFields, { consentError, emptyConsent } from '@/components/privacy/ConsentFields';
+import { makeConsentRecord } from '@/lib/privacy';
 import f from './forms.module.css';
 import styles from './ContactForm.module.css';
 
@@ -13,6 +15,7 @@ export default function ContactForm({ channels, topics }: { channels: readonly C
   const [topic, setTopic] = useState(topics[0]);
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [consent, setConsent] = useState(emptyConsent);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -24,12 +27,17 @@ export default function ContactForm({ channels, topics }: { channels: readonly C
     if (!form.name.trim()) errs.name = 'Please enter your name.';
     if (!/^\S+@\S+\.\S+$/.test(form.email)) errs.email = 'Please enter a valid email address.';
     if (form.message.trim().length < 10) errs.message = 'Please write at least 10 characters.';
+    const cErr = consentError(consent);
+    if (cErr) errs.consent = cErr;
     setErrors(errs);
     if (Object.keys(errs).length) return;
 
     setStatus('sending');
+    // Proof of consent (DPDP Act s.6(10)) — store it together with the enquiry.
+    const consentRecord = makeConsentRecord(['enquiry'], '/contact');
     // TODO: connect to your backend / email service here, e.g.
-    // await fetch('/api/contact', { method: 'POST', body: JSON.stringify({ ...form, topic }) });
+    // await fetch('/api/contact', { method: 'POST', body: JSON.stringify({ ...form, topic, consentRecord }) });
+    void consentRecord;
     await new Promise((r) => setTimeout(r, 1200));
     setStatus('sent');
   };
@@ -127,6 +135,9 @@ export default function ContactForm({ channels, topics }: { channels: readonly C
                   <textarea className={f.textarea} value={form.message} onChange={set('message')} />
                   {errors.message && <span className={f.error}>{errors.message}</span>}
                 </label>
+
+                <ConsentFields purpose="enquiry" value={consent} onChange={setConsent} idPrefix="contact" />
+                {errors.consent && <span className={f.error} role="alert">{errors.consent}</span>}
 
                 <button type="submit" className={`btn btn-primary ${f.submit}`} disabled={status === 'sending'}>
                   {status === 'sending' ? 'Sending…' : 'Send message'} <ArrowRight className="arrow" />
