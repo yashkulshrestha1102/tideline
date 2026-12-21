@@ -77,6 +77,7 @@ export const foundersPage = {
     },
     {
       id: 'pitch-room',
+      status: 'Rolling out',
       eyebrow: 'Pitch room',
       title: 'Know which slides *landed.*',
       text: 'Present live or share asynchronously, answer questions in context and see engagement slide by slide.',
@@ -85,6 +86,7 @@ export const foundersPage = {
     },
     {
       id: 'data-room',
+      status: 'Rolling out',
       eyebrow: 'Data room',
       title: 'Diligence without the *chaos.*',
       text: 'A permissioned data room with a live checklist, so investors find what they need and you see what they viewed.',
@@ -139,6 +141,7 @@ export const investorsPage = {
     },
     {
       id: 'diligence',
+      status: 'Rolling out',
       eyebrow: 'Due diligence',
       title: 'Diligence in *one* *place.*',
       text: 'Request documents, track responses and collaborate with your team inside each company’s data room.',

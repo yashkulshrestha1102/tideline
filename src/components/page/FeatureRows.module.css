@@ -88,3 +88,13 @@
   flex: 1 1 460px;
   min-width: 0;
 }
+
+.status {
+  margin-left: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+}

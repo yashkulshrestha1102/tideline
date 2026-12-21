@@ -10,6 +10,8 @@ import styles from './FeatureRows.module.css';
 export type FeatureRow = {
   id: string;
   eyebrow: string;
+  /** e.g. 'Rolling out' — shown as a small badge for features not live yet */
+  status?: string;
   title: string;
   text: string;
   bullets: readonly string[];
@@ -42,7 +44,10 @@ function Row({ row, index }: { row: FeatureRow; index: number }) {
 
       <div className={styles.copy}>
         <SlideIn from={reverse ? 'right' : 'left'}>
-          <div className="eyebrow">{row.eyebrow}</div>
+          <div className="eyebrow">
+            {row.eyebrow}
+            {row.status && <span className={styles.status}>{row.status}</span>}
+          </div>
         </SlideIn>
         <SplitReveal text={row.title} className={styles.title} accentClassName="accent" delay={0.1} />
         <SlideIn from={reverse ? 'right' : 'left'} delay={0.15}>

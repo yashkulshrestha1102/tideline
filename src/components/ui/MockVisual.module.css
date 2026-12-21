@@ -356,3 +356,16 @@
 .pitch {
   display: block;
 }
+
+/* "Sample" tag: these panels illustrate the product, they are not live data */
+.sample {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(158, 230, 210, 0.14);
+  color: #9ee6d2;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { faq } from '@/lib/site';
 import SectionHeading from '@/components/ui/SectionHeading';
 import styles from './Faq.module.css';
@@ -25,6 +25,16 @@ export default function Faq({ items = faq.items, eyebrow = faq.eyebrow, title = 
           </p>
         </div>
 
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: items.map((it) => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })),
+            }),
+          }}
+        />
         <div className={styles.list}>
           {items.map((it, i) => {
             const isOpen = open === i;
@@ -50,19 +60,15 @@ export default function Faq({ items = faq.items, eyebrow = faq.eyebrow, title = 
                     </svg>
                   </span>
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                      style={{ overflow: 'hidden' }}
-                    >
-                      <p className={styles.a}>{it.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <motion.div
+                  initial={false}
+                  animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ overflow: 'hidden' }}
+                  aria-hidden={!isOpen}
+                >
+                  <p className={styles.a}>{it.a}</p>
+                </motion.div>
               </motion.div>
             );
           })}

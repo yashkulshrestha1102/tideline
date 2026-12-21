@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 const fmt = (iso: string) =>
-  new Date(`${iso}T00:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  new Date(`${iso}T12:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
 
 function Block({ b }: { b: ArticleBlock }) {
   switch (b.type) {

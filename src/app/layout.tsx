@@ -81,9 +81,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </head>
       <body>
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <SmoothScroll>
           <Navbar />
-          {children}
+          <div id="main-content" tabIndex={-1}>
+            {children}
+          </div>
           <Footer />
           <WaterRipple />
           {effects.designerCursor && <DesignerCursor />}

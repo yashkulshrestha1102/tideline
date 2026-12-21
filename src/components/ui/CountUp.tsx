@@ -1,6 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+
+// useLayoutEffect on the client (runs before paint), useEffect on the server.
+const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 import { animate, useInView, useReducedMotion } from 'framer-motion';
 
 type Props = {
@@ -20,7 +23,13 @@ export default function CountUp({ to, duration = 1.8, delay = 0, suffix = '', cl
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });
   const reduce = useReducedMotion();
-  const [value, setValue] = useState(from);
+  // Start with the real number so search engines and no-JS visitors see it.
+  const [value, setValue] = useState(to);
+  const started = useRef(false);
+
+  useIsoLayoutEffect(() => {
+    if (!reduce && !started.current) setValue(from);
+  }, []);
 
   useEffect(() => {
     if (!inView) return;
@@ -28,6 +37,7 @@ export default function CountUp({ to, duration = 1.8, delay = 0, suffix = '', cl
       setValue(to);
       return;
     }
+    started.current = true;
     const controls = animate(from, to, {
       duration,
       delay,

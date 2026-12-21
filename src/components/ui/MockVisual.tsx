@@ -18,6 +18,7 @@ export default function MockVisual({ kind }: { kind: MockKind }) {
         <div className={styles.bar} aria-hidden="true">
           <span /><span /><span />
           <em>{titles[kind]}</em>
+          <b className={styles.sample}>Sample</b>
         </div>
         <div className={styles.body}>{render(kind)}</div>
       </div>
@@ -200,7 +201,7 @@ function render(kind: MockKind) {
             <Icon name="shield" size={54} stroke={1.3} />
           </div>
           <div className={styles.badges}>
-            {['256-bit encryption', 'Granular access', 'Watermarked files', 'Full audit trail'].map((b, i) => (
+            {['Encrypted in transit', 'Granular access', 'Consent-based sharing', 'Access logs'].map((b, i) => (
               <motion.span
                 key={b}
                 className={styles.badge}
