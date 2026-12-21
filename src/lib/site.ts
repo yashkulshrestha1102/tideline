@@ -25,7 +25,7 @@ export const navGroups: NavGroup[] = [
       { label: 'Overview', href: '/founders' },
       { label: 'Pitch room', href: '/founders#pitch-room' },
       { label: 'Data room', href: '/founders#data-room' },
-      { label: 'Founder toolkit', href: '/founders#toolkit' },
+      { label: 'Founder toolkit', href: '/founders#founder-tools' },
     ],
   },
   {
@@ -40,10 +40,9 @@ export const navGroups: NavGroup[] = [
   {
     label: 'Insights',
     items: [
-      { label: 'Blog', href: '/insights' },
-      { label: 'Funding reports', href: '/insights#reports' },
-      { label: 'Success stories', href: '/insights#stories' },
+      { label: 'Founder guides', href: '/insights' },
       { label: 'About us', href: '/about' },
+      { label: 'Contact', href: '/contact' },
     ],
   },
 ];
@@ -86,7 +85,7 @@ export const footerGroups: NavGroup[] = [
 ];
 
 export const hero = {
-  eyebrow: 'Fundraising, reimagined',
+  eyebrow: 'Now in early access',
   titleLine1: 'Capital finds',
   titleLine2Plain: 'its',
   titleLine2Italic: 'direction',
@@ -96,10 +95,11 @@ export const hero = {
   investorFit: 94,
 };
 
+// Facts about how Raisedesk works (no usage numbers until they are real).
 export const stats = [
-  { icon: 'founders', value: 1200, suffix: '+', label: 'founders' },
-  { icon: 'handshake', value: 480, suffix: '+', label: 'investor profiles' },
-  { icon: 'globe', value: 32, suffix: '', label: 'markets' },
+  { icon: 'founders', value: 4, suffix: '', label: 'short steps to apply' },
+  { icon: 'globe', value: 5, suffix: '', label: 'fit factors in every score' },
+  { icon: 'handshake', value: 100, suffix: '%', label: 'opt-in introductions' },
 ] as const;
 
 export const journey = {
@@ -147,8 +147,8 @@ export const aiMatching = {
   ],
   cta: { label: 'See your matches', href: '/get-matched' },
   sample: {
-    initial: 'B',
-    name: 'Blue Harbour Ventures',
+    initial: 'E',
+    name: 'Example Ventures',
     meta: 'Seed – Series A · Climate, Fintech',
     score: 91,
     factors: [
@@ -158,7 +158,7 @@ export const aiMatching = {
       { label: 'Geography', value: 85 },
       { label: 'ESG alignment', value: 84 },
     ],
-    why: 'They led two climate-fintech seed rounds this year and prefer founder-led B2B models with early revenue.',
+    why: 'Illustration: a fund that backs climate-fintech at seed and prefers founder-led B2B models with early revenue.',
   },
   chips: ['Thesis match', 'ESG aligned', 'Intro ready'],
 };
@@ -172,7 +172,7 @@ export const audience = {
     tag: 'For founders',
     title: 'Spend your weeks building, *not* *chasing.*',
     text: 'One profile replaces a hundred cold emails. Get a ranked shortlist, warm intros and a pitch room that tells you what landed.',
-    points: ['Ranked investor shortlist in 24 hours', 'Warm, double opt-in introductions', 'Pitch room with slide-level analytics'],
+    points: ['A ranked, explainable investor shortlist', 'Warm, double opt-in introductions', 'Reviewed by people, not just software'],
     cta: { label: 'Start as a founder', href: '/founders' },
   },
   investors: {
@@ -187,7 +187,7 @@ export const audience = {
 export const toolkit = {
   eyebrow: 'The founder toolkit',
   title: 'Everything the raise needs, *nothing* *it* *doesn’t.*',
-  text: 'Tools built into every Raisedesk workspace.',
+  text: 'Rolling out to early-access members first, starting with matching and warm introductions.',
   items: [
     { icon: 'video', title: 'Virtual pitch room', text: 'Interactive slides, live Q&A and page-by-page engagement analytics after every session.', tone: 'dark' },
     { icon: 'lock', title: 'Secure data room', text: 'Permissioned documents with watermarking, access logs and a real-time diligence checklist.', tone: 'light' },
@@ -196,16 +196,12 @@ export const toolkit = {
   ],
 } as const;
 
+// Success stories: add real, approved quotes here once you have them, then put
+// <Stories /> back on the home page. Never publish invented quotes.
 export const stories = {
   eyebrow: 'Success stories',
   title: 'Rounds that found their *direction.*',
-  // Replace these with real, approved quotes from your founders and investors.
-  items: [
-    { quote: '[Add a real quote from your first funded founder here.]', name: '[Founder name]', role: '[Role, Company]', result: '[Amount raised]' },
-    { quote: '[Add a quote about how fast the matching worked.]', name: '[Founder name]', role: '[Role, Company]', result: '[Time to close]' },
-    { quote: '[Add a quote from an investor about deal-flow quality.]', name: '[Investor name]', role: '[Partner, Fund]', result: '[Deals reviewed]' },
-    { quote: '[Add a quote about the pitch room or data room.]', name: '[Founder name]', role: '[Role, Company]', result: '[Outcome]' },
-  ],
+  items: [] as { quote: string; name: string; role: string; result: string }[],
 };
 
 export const faq = {
@@ -213,16 +209,17 @@ export const faq = {
   title: 'Before you *dive* *in.*',
   items: [
     { q: 'How does the AI decide which investors fit me?', a: 'It compares your profile — stage, sector, traction, round size, geography and impact goals — against each investor’s stated thesis and past deals, then shows the score and the reasons behind it.' },
-    { q: 'How quickly will I see my first matches?', a: 'Most founders see a ranked shortlist within a day of completing their profile. Scores update automatically as you add metrics.' },
+    { q: 'How quickly will I see my first matches?', a: 'Raisedesk is in early access. Our team reviews every profile personally and emails you a ranked shortlist with the reasons behind each match. We will tell you when to expect it after you apply.' },
+    { q: 'What does it cost?', a: 'Early access is free for founders and investors. If we introduce paid plans later, we will publish the fees first and nobody is charged without agreeing to them.' },
     { q: 'Are introductions really warm?', a: 'Yes. Investors opt in after seeing your summary, so every introduction starts with mutual interest rather than a cold email.' },
-    { q: 'Is my data room secure?', a: 'Documents are permission-based, watermarked and access is logged. You can revoke any investor’s access at any time.' },
+    { q: 'Who sees my information?', a: 'Only the Raisedesk team, to prepare your matches. Investors see your details only after you approve an introduction. You can ask us to correct or delete your data, or withdraw consent, at any time on the Your data rights page.' },
   ],
 };
 
 export const ctaBand = {
   title: 'Let the right capital *find* *you.*',
-  text: 'Build your profile in about 15 minutes. Your first matches arrive the next day.',
-  primary: { label: 'Get matched free', href: '/get-matched' },
+  text: 'Apply for early access in four short steps. Our team reviews every profile and emails you your shortlist.',
+  primary: { label: 'Apply for early access', href: '/get-matched' },
   secondary: { label: 'Talk to our team', href: '/contact' },
 };
 

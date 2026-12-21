@@ -13,21 +13,21 @@ export const platformPage = {
     crumb: 'The Platform',
     eyebrow: 'The Platform',
     title: 'Fundraising, *engineered* for clarity.',
-    text: 'From your first profile to a signed term sheet, every step of the raise lives in one calm, intelligent workspace.',
+    text: 'From your first profile to a signed term sheet, every step of the raise in one calm, intelligent place. Now in early access.',
     primary: { label: 'Get matched', href: '/get-matched' },
     secondary: { label: 'Talk to our team', href: '/contact' },
   },
   timeline: {
     eyebrow: 'How it works',
     title: 'Six steps from *idea* to *investment.*',
-    text: 'A typical round on Raisedesk moves from profile to close in about six weeks.',
+    text: 'How a round moves through Raisedesk. During early access our team runs matching and introductions with you, step by step.',
     steps: [
-      { icon: 'bulb', tag: 'Day 1', title: 'Build your profile', text: 'A guided wizard captures your vision, traction, metrics and round — no deck needed to start.' },
-      { icon: 'search', tag: 'Day 2', title: 'Get your shortlist', text: 'Our AI scores every investor on stage, sector, ticket size, geography and ESG fit.' },
-      { icon: 'handshake', tag: 'Week 1–2', title: 'Warm introductions', text: 'Investors opt in after reading your summary, so every intro starts with mutual interest.' },
-      { icon: 'video', tag: 'Week 3–4', title: 'Pitch with insight', text: 'Run live sessions in the pitch room and see which slides held attention.' },
-      { icon: 'lock', tag: 'Week 4–5', title: 'Diligence, organised', text: 'Share a permissioned data room and track every request in one checklist.' },
-      { icon: 'rocket', tag: 'Week 5–6', title: 'Close & grow', text: 'Sign, close and keep investors updated with built-in reporting.' },
+      { icon: 'bulb', tag: 'Step 1', title: 'Build your profile', text: 'A short guided form captures your company, stage, sectors and round — no deck needed to start.' },
+      { icon: 'search', tag: 'Step 2', title: 'Get your shortlist', text: 'Our AI scores every investor on stage, sector, ticket size, geography and ESG fit.' },
+      { icon: 'handshake', tag: 'Step 3', title: 'Warm introductions', text: 'Investors opt in after reading your summary, so every intro starts with mutual interest.' },
+      { icon: 'video', tag: 'Step 4', title: 'Pitch with insight', text: 'Run live sessions in the pitch room and see which slides held attention.' },
+      { icon: 'lock', tag: 'Step 5', title: 'Diligence, organised', text: 'Share a permissioned data room and track every request in one checklist.' },
+      { icon: 'rocket', tag: 'Step 6', title: 'Close & grow', text: 'Sign, close and keep investors updated with built-in reporting.' },
     ] satisfies TimelineStep[],
   },
   rows: [
@@ -43,13 +43,14 @@ export const platformPage = {
       id: 'security',
       eyebrow: 'Security',
       title: 'Built like a *vault*, feels like a *workspace.*',
-      text: 'Your documents and data are protected at every step, with full control over who sees what and when.',
-      bullets: ['Encryption in transit and at rest', 'Granular, revocable access', 'Watermarking and complete audit trails'],
+      text: 'Your data is protected at every step and handled under India’s DPDP Act, with you in control of who sees what and when.',
+      bullets: ['Encryption in transit (HTTPS) and at rest', 'Nothing shared with an investor without your approval', 'Consent you can withdraw at any time'],
       visual: 'shield',
     },
   ] satisfies FeatureRow[],
   faq: [
-    { q: 'Who can join Raisedesk?', a: 'Founders raising from pre-seed to Series A, and investors — angels, funds, family offices and corporate VCs — who want curated, thesis-matched deal flow.' },
+    { q: 'Who can join Raisedesk?', a: 'Founders raising from pre-seed to Series A, and investors — angels, funds, family offices and corporate VCs — who want curated, thesis-matched deal flow. You must be 18 or older.' },
+    { q: 'What is early access?', a: 'Raisedesk is opening in stages. Early members get matching and warm introductions run by our team first; workspace tools such as the pitch room and data room roll out to them next.' },
     { q: 'How is my data used for matching?', a: 'Only to compute fit scores and show you relevant investors. You control what investors can see before and after an introduction.' },
     { q: 'Can I use Raisedesk alongside my own network?', a: 'Yes. You can add investors you already know and track every conversation in one pipeline.' },
   ],
@@ -62,7 +63,7 @@ export const foundersPage = {
     eyebrow: 'For Founders',
     title: 'Raise with *focus*, not friction.',
     text: 'One profile, a ranked list of aligned investors, and the tools to pitch, share and close — all in one place.',
-    primary: { label: 'Start free', href: '/get-matched' },
+    primary: { label: 'Apply free', href: '/get-matched' },
     secondary: { label: 'How it works', href: '/platform#how-it-works' },
   },
   rows: [
@@ -94,7 +95,7 @@ export const foundersPage = {
   toolkit: {
     eyebrow: 'Founder toolkit',
     title: 'Plan the raise like a *CFO.*',
-    text: 'Financial tools built into every workspace.',
+    text: 'Financial tools rolling out to early-access members.',
     items: [
       { icon: 'drop', title: 'Burn-rate analyzer', text: 'Runway, burn and the month your round must close.' },
       { icon: 'chart', title: 'Unit economics', text: 'CAC, LTV and payback in one clean view.' },
@@ -124,7 +125,7 @@ export const investorsPage = {
       id: 'deal-flow',
       eyebrow: 'Curated deal flow',
       title: 'Only the companies that *fit.*',
-      text: 'A daily shortlist of startups ranked by fit, so your team spends time on conversations, not filtering.',
+      text: 'A shortlist of startups ranked by fit, so your team spends time on conversations, not filtering.',
       bullets: ['Ranked by thesis fit', 'Structured, comparable profiles', 'Save, share and assign to partners'],
       visual: 'deals',
     },
@@ -132,8 +133,8 @@ export const investorsPage = {
       id: 'thesis',
       eyebrow: 'Thesis matching',
       title: 'Teach the AI how *you* invest.',
-      text: 'Set stage, sectors, ticket size and geography once. Matching sharpens with every pass and every deal you back.',
-      bullets: ['Multi-fund and multi-partner theses', 'Impact and ESG preferences', 'Learns from your decisions'],
+      text: 'Set stage, sectors, ticket size and geography once. Matching sharpens as you tell us which companies you pass on and why.',
+      bullets: ['Multi-fund and multi-partner theses', 'Impact and ESG preferences', 'Improves with your feedback'],
       visual: 'thesis',
     },
     {
@@ -154,7 +155,7 @@ export const investorsPage = {
       { icon: 'users', title: 'Team workflows', text: 'Assign deals, leave notes and keep partners aligned.' },
       { icon: 'eye', title: 'Full visibility', text: 'Metrics, documents and history in one view.' },
       { icon: 'shield', title: 'Confidential', text: 'Granular access and audit trails on every room.' },
-      { icon: 'globe', title: 'Global reach', text: 'Discover companies across markets you invest in.' },
+      { icon: 'globe', title: 'Free in early access', text: 'Share your thesis and start receiving matched companies at no cost.' },
     ] satisfies GridItem[],
   },
 };
@@ -165,23 +166,8 @@ export const insightsPage = {
     crumb: 'Insights',
     eyebrow: 'Insights',
     title: 'Notes from the *desk.*',
-    text: 'Guides, data and stories on raising capital — written for founders and investors.',
+    text: 'Practical guides on raising capital — written for founders and investors.',
   },
-  categories: ['All', 'Fundraising', 'Investors', 'Finance', 'ESG'],
-  // Sample article cards — replace with your real posts (or connect a CMS later).
-  articles: [
-    { cat: 'Fundraising', title: 'How to build a seed-round investor list that actually converts', mins: 8, featured: true },
-    { cat: 'Finance', title: 'Runway math: when to start raising your next round', mins: 6 },
-    { cat: 'Investors', title: 'What investors look for in a first meeting', mins: 5 },
-    { cat: 'ESG', title: 'Impact metrics early-stage startups can track from day one', mins: 7 },
-    { cat: 'Fundraising', title: 'Warm intros vs cold outreach: making every contact count', mins: 4 },
-    { cat: 'Finance', title: 'A founder’s guide to dilution and the cap table', mins: 9 },
-  ],
-  reports: [
-    { title: 'Seed funding report', period: '[Quarter, Year]', text: 'Round sizes, valuations and sector trends across early-stage deals.' },
-    { title: 'Investor appetite index', period: '[Quarter, Year]', text: 'Which sectors and stages investors are prioritising right now.' },
-    { title: 'Climate & impact capital', period: '[Year]', text: 'How ESG-focused capital is being deployed at the early stage.' },
-  ],
 };
 
 /* ===================== ABOUT ===================== */
@@ -205,15 +191,19 @@ export const aboutPage = {
     ] satisfies GridItem[],
   },
   numbers: [
-    { value: 1200, suffix: '+', label: 'Founders on the platform' },
-    { value: 480, suffix: '+', label: 'Investor profiles' },
-    { value: 32, label: 'Markets' },
+    { value: 2021, label: 'Businezexcellence StartX LLP founded' },
+    { value: 5, label: 'Fit factors behind every match score' },
+    { value: 22, label: 'Indian languages for our privacy notice' },
   ] satisfies NumberItem[],
   team: [
-    { name: '[Founder name]', role: 'Co-founder & CEO' },
-    { name: '[Founder name]', role: 'Co-founder & CTO' },
-    { name: '[Team member]', role: 'Head of Investor Relations' },
-    { name: '[Team member]', role: 'Head of Product' },
+    {
+      name: 'Shilpi Kulshrestha',
+      role: 'Founder Partner, Businezexcellence StartX LLP',
+      image: '/images/team/shilpi-kulshrestha.webp',
+      credentials: 'Company Secretary (ICSI) · LLB, University of Delhi · M.Com',
+      bio: 'Corporate lawyer and Company Secretary with over a decade of experience in company law, data protection and regulatory compliance. Before founding Businezexcellence StartX LLP in 2021 she was Senior Manager – Legal and Company Secretary at VWO, and Legal Counsel and Company Secretary (India) at Thales Digital Identity and Security. She mentors early-stage founders with the Stanford Seed Spark programme and the WEneurs Forum.',
+      linkedin: 'https://www.linkedin.com/in/shilpikulshrestha/',
+    },
   ],
 };
 
@@ -223,12 +213,12 @@ export const contactPage = {
     crumb: 'Contact',
     eyebrow: 'Contact',
     title: 'Let’s *talk.*',
-    text: 'Questions about the platform, partnerships or press? We usually reply within one business day.',
+    text: 'Questions about the platform, early access, partnerships or press? We read every message and reply by email.',
   },
   channels: [
-    { icon: 'mail', label: 'Email', value: '[hello@yourdomain.com]' },
-    { icon: 'phone', label: 'Phone', value: '[+91 XXXXX XXXXX]' },
-    { icon: 'pin', label: 'Office', value: '[Your office address]' },
+    { icon: 'mail', label: 'Email', value: 'shilpi.kulshrestha@businezexcellence.com', href: 'mailto:shilpi.kulshrestha@businezexcellence.com' },
+    { icon: 'phone', label: 'Phone', value: '+91 88001 38008', href: 'tel:+918800138008' },
+    { icon: 'pin', label: 'Office', value: 'Businezexcellence StartX LLP, Anthurium Office Space, Sector 73, Noida, Uttar Pradesh 201307', href: 'https://www.google.com/maps/search/?api=1&query=Anthurium+Office+Space+Sector+73+Noida' },
   ],
   topics: ['I’m a founder', 'I’m an investor', 'Partnerships', 'Press', 'Something else'],
 };

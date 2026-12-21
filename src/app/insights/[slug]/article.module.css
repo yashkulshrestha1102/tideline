@@ -1,0 +1,137 @@
+.article {
+  padding: calc(var(--nav-h, 88px) + 70px) var(--gutter, 24px) 40px;
+  background: var(--bg);
+}
+.head,
+.body {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--subtle);
+}
+.crumbs a {
+  color: var(--mint);
+}
+.cat {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.title {
+  margin: 14px 0 0;
+  font: 400 clamp(36px, 5vw, 60px) / 1.08 var(--f-display);
+  color: var(--ink);
+}
+.lede {
+  margin: 22px 0 0;
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.meta {
+  margin: 22px 0 0;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--subtle);
+}
+.body {
+  padding-top: 18px;
+}
+.body p,
+.body li {
+  font-size: 17.5px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.body p {
+  margin: 20px 0 0;
+}
+.body h2 {
+  margin: 46px 0 0;
+  font: 400 clamp(26px, 3vw, 34px) / 1.2 var(--f-display);
+  color: var(--ink);
+}
+.body ul,
+.body ol {
+  margin: 18px 0 0;
+  padding-left: 24px;
+  display: grid;
+  gap: 10px;
+}
+.body li::marker {
+  color: var(--mint);
+  font-weight: 600;
+}
+.tip {
+  margin: 30px 0 0;
+  padding: 22px 26px;
+  border-radius: 18px;
+  border-left: 3px solid var(--teal);
+  background: color-mix(in srgb, var(--teal) 10%, var(--surface));
+}
+.tip b {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.tip p {
+  margin: 8px 0 0;
+  font-size: 16.5px;
+  color: var(--ink-2);
+}
+.related {
+  padding: 70px var(--gutter, 24px) 100px;
+  background: var(--bg);
+}
+.related h2 {
+  max-width: 1200px;
+  margin: 0 auto;
+  font: 400 clamp(30px, 3.5vw, 42px) var(--f-display);
+  color: var(--ink);
+}
+.relatedGrid {
+  max-width: 1200px;
+  margin: 30px auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+.card {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.4s var(--ease), border-color 0.3s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--teal) 50%, transparent);
+}
+.card .cat {
+  margin: 0;
+}
+.card b {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.card small {
+  font-size: 13px;
+  color: var(--subtle);
+}

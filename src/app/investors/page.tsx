@@ -8,7 +8,9 @@ import { investorsPage as p } from '@/lib/pages';
 
 export const metadata: Metadata = {
   title: 'For Investors',
-  description: 'Pre-screened, thesis-matched deal flow with structured data and diligence-ready data rooms.',
+  description:
+    'Thesis-matched, pre-screened startups for angels, funds and family offices. Free during early access.',
+  alternates: { canonical: '/investors' },
 };
 
 export default function InvestorsPage() {

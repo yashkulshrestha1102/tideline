@@ -8,6 +8,7 @@ import DesignerCursor from '@/components/effects/DesignerCursor';
 import { effects } from '@/lib/site';
 import ConsentBanner from '@/components/privacy/ConsentBanner';
 import { consentBootScript } from '@/lib/consent';
+import { grievanceOfficer } from '@/lib/privacy';
 import './globals.css';
 
 const shareTitle = 'Raisedesk — Capital finds its direction';
@@ -40,6 +41,33 @@ export const metadata: Metadata = {
   },
 };
 
+/** Organization + WebSite structured data for Google. */
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'Raisedesk',
+      legalName: 'Businezexcellence StartX LLP',
+      url: siteUrl,
+      logo: `${siteUrl}/icon-512.png`,
+      email: grievanceOfficer.email,
+      telephone: grievanceOfficer.phoneHref,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Anthurium Office Space, Sector 73',
+        addressLocality: 'Noida',
+        addressRegion: 'Uttar Pradesh',
+        postalCode: '201307',
+        addressCountry: 'IN',
+      },
+      founder: { '@type': 'Person', name: 'Shilpi Kulshrestha', sameAs: 'https://www.linkedin.com/in/shilpikulshrestha/' },
+    },
+    { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: siteUrl, name: 'Raisedesk', publisher: { '@id': `${siteUrl}/#organization` } },
+  ],
+};
+
 export const viewport: Viewport = {
   themeColor: '#0B0F0E',
 };
@@ -50,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Google Fonts load only after the visitor allows them (see Privacy choices). */}
         <script dangerouslySetInnerHTML={{ __html: consentBootScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </head>
       <body>
         <SmoothScroll>

@@ -9,7 +9,9 @@ import { aboutPage as p } from '@/lib/pages';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Why Raisedesk exists and the principles behind how we match founders and investors.',
+  description:
+    'Raisedesk is built by Businezexcellence StartX LLP, Noida, to make founder–investor fit visible, explainable and fast.',
+  alternates: { canonical: '/about' },
 };
 
 export default function AboutPage() {

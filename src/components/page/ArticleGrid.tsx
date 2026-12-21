@@ -1,11 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Icon } from '@/components/ui/Icons';
 import styles from './ArticleGrid.module.css';
 
-type Article = { cat: string; title: string; mins: number; featured?: boolean };
+type Article = { slug: string; cat: string; title: string; description?: string; mins: number; featured?: boolean };
 
 /** Filterable article cards — cards re-flow smoothly when a category is picked. */
 export default function ArticleGrid({ categories, articles }: {
@@ -39,7 +40,7 @@ export default function ArticleGrid({ categories, articles }: {
             {shown.map((a, i) => (
               <motion.article
                 layout
-                key={a.title}
+                key={a.slug}
                 data-cursor="Read"
                 className={`${styles.card} ${a.featured && cat === 'All' ? styles.featured : ''}`}
                 initial={{ opacity: 0, y: 40, scale: 0.96 }}
@@ -55,7 +56,10 @@ export default function ArticleGrid({ categories, articles }: {
                   <span className={styles.cat}>{a.cat}</span>
                 </div>
                 <div className={styles.body}>
-                  <h3 className={styles.title}>{a.title}</h3>
+                  <h3 className={styles.title}>
+                    <Link href={`/insights/${a.slug}`} className={styles.link}>{a.title}</Link>
+                  </h3>
+                  {a.featured && cat === 'All' && a.description && <p className={styles.desc}>{a.description}</p>}
                   <div className={styles.meta}>
                     <span><Icon name="clock" size={14} /> {a.mins} min read</span>
                     <span className={styles.read}>

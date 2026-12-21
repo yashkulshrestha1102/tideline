@@ -3,7 +3,8 @@ import SignInForm from '@/components/forms/SignInForm';
 
 export const metadata: Metadata = {
   title: 'Sign in',
-  description: 'Sign in to your Raisedesk workspace.',
+  description: 'Raisedesk member workspaces are opening to early-access founders and investors first.',
+  robots: { index: false, follow: true },
 };
 
 export default function SignInPage() {

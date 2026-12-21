@@ -5,10 +5,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Icon } from '@/components/ui/Icons';
 import ConsentFields, { consentError, emptyConsent } from '@/components/privacy/ConsentFields';
 import { makeConsentRecord } from '@/lib/privacy';
+import { submitForm } from '@/lib/submit';
+import Honeypot from './Honeypot';
 import f from './forms.module.css';
 import styles from './ContactForm.module.css';
 
-type Channel = { icon: string; label: string; value: string };
+type Channel = { icon: string; label: string; value: string; href: string };
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function ContactForm({ channels, topics }: { channels: readonly Channel[]; topics: readonly string[] }) {
@@ -17,6 +19,7 @@ export default function ContactForm({ channels, topics }: { channels: readonly C
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [consent, setConsent] = useState(emptyConsent);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [hp, setHp] = useState('');
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((s) => ({ ...s, [k]: e.target.value }));
@@ -35,10 +38,12 @@ export default function ContactForm({ channels, topics }: { channels: readonly C
     setStatus('sending');
     // Proof of consent (DPDP Act s.6(10)) — store it together with the enquiry.
     const consentRecord = makeConsentRecord(['enquiry'], '/contact');
-    // TODO: connect to your backend / email service here, e.g.
-    // await fetch('/api/contact', { method: 'POST', body: JSON.stringify({ ...form, topic, consentRecord }) });
-    void consentRecord;
-    await new Promise((r) => setTimeout(r, 1200));
+    const res = await submitForm('/api/contact', { ...form, topic, consentRecord, hp });
+    if (!res.ok) {
+      setErrors({ form: res.error });
+      setStatus('idle');
+      return;
+    }
     setStatus('sent');
   };
 
@@ -47,8 +52,11 @@ export default function ContactForm({ channels, topics }: { channels: readonly C
       <div className={`inner ${styles.grid}`}>
         <div className={styles.channels}>
           {channels.map((c, i) => (
-            <motion.div
+            <motion.a
               key={c.label}
+              href={c.href}
+              target={c.href.startsWith('http') ? '_blank' : undefined}
+              rel={c.href.startsWith('http') ? 'noreferrer' : undefined}
               className={styles.channel}
               initial={{ opacity: 0, x: -60 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -62,7 +70,7 @@ export default function ContactForm({ channels, topics }: { channels: readonly C
                 <small>{c.label}</small>
                 <b>{c.value}</b>
               </span>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
 
@@ -91,7 +99,7 @@ export default function ContactForm({ channels, topics }: { channels: readonly C
                   <Icon name="check" size={34} stroke={2.4} />
                 </motion.span>
                 <h3>Message sent</h3>
-                <p>Thanks, {form.name.split(' ')[0]}. We will get back to you at {form.email} within one business day.</p>
+                <p>Thanks, {form.name.split(' ')[0]}. We have emailed a confirmation to {form.email} and will reply there.</p>
               </motion.div>
             ) : (
               <motion.form key="form" onSubmit={submit} noValidate exit={{ opacity: 0, y: -20 }} className={styles.form}>
@@ -139,6 +147,8 @@ export default function ContactForm({ channels, topics }: { channels: readonly C
                 <ConsentFields purpose="enquiry" value={consent} onChange={setConsent} idPrefix="contact" />
                 {errors.consent && <span className={f.error} role="alert">{errors.consent}</span>}
 
+                <Honeypot value={hp} onChange={setHp} />
+                {errors.form && <span className={f.error} role="alert">{errors.form}</span>}
                 <button type="submit" className={`btn btn-primary ${f.submit}`} disabled={status === 'sending'}>
                   {status === 'sending' ? 'Sending…' : 'Send message'} <ArrowRight className="arrow" />
                 </button>

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { siteUrl } from '@/lib/siteUrl';
+import { articles } from '@/lib/articles';
 
 const routes: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly' | 'yearly' }[] = [
   { path: '', priority: 1, changeFrequency: 'weekly' },
@@ -18,10 +19,17 @@ const routes: { path: string; priority: number; changeFrequency: 'weekly' | 'mon
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  return routes.map((r) => ({
+  const pages: MetadataRoute.Sitemap = routes.map((r) => ({
     url: `${siteUrl}${r.path}`,
     lastModified,
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }));
+  const posts: MetadataRoute.Sitemap = articles.map((a) => ({
+    url: `${siteUrl}/insights/${a.slug}`,
+    lastModified: new Date(a.published),
+    changeFrequency: 'yearly',
+    priority: 0.6,
+  }));
+  return [...pages, ...posts];
 }

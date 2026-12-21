@@ -9,7 +9,9 @@ import { foundersPage as p } from '@/lib/pages';
 
 export const metadata: Metadata = {
   title: 'For Founders',
-  description: 'Build one profile, get matched with aligned investors, and pitch, share and close in one place.',
+  description:
+    'Raise with focus: one profile, a ranked and explainable investor shortlist, and warm introductions. Free during early access.',
+  alternates: { canonical: '/founders' },
 };
 
 export default function FoundersPage() {

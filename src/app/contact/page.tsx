@@ -6,7 +6,9 @@ import { contactPage as p } from '@/lib/pages';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Get in touch with the Raisedesk team.',
+  description:
+    'Contact the Raisedesk team at Businezexcellence StartX LLP, Noida: email, phone and a contact form.',
+  alternates: { canonical: '/contact' },
 };
 
 export default function ContactPage() {

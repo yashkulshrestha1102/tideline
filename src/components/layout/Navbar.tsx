@@ -85,7 +85,6 @@ export default function Navbar() {
 
         <div className={styles.actions}>
           <span className={styles.divider} aria-hidden="true" />
-          <Link href="/signin" className={styles.signin}>Sign in</Link>
           <span className={`${styles.divider} ${styles.dividerSoft}`} aria-hidden="true" />
           <Link href="/get-matched" className={`btn btn-primary ${styles.cta}`}>
             Get matched <ArrowRight className="arrow" />
@@ -152,7 +151,6 @@ export default function Navbar() {
               );
             })}
             <div className={styles.drawerFoot}>
-              <Link href="/signin" className="btn btn-ghost" onClick={() => setMobileOpen(false)}>Sign in</Link>
               <Link href="/get-matched" className="btn btn-primary" onClick={() => setMobileOpen(false)}>
                 Get matched <ArrowRight className="arrow" />
               </Link>

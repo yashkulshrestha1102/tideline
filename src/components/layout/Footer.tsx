@@ -8,6 +8,8 @@ import { brand, footerGroups } from '@/lib/site';
 import { ArrowRight, Icon } from '@/components/ui/Icons';
 import Logo from '@/components/ui/Logo';
 import { makeConsentRecord } from '@/lib/privacy';
+import { submitForm } from '@/lib/submit';
+import Honeypot from '@/components/forms/Honeypot';
 import { PrivacyChoicesButton } from '@/components/privacy/ConsentBanner';
 import styles from './Footer.module.css';
 
@@ -19,6 +21,8 @@ export default function Footer() {
   const [joined, setJoined] = useState(false);
   const [agree, setAgree] = useState(false);
   const [newsError, setNewsError] = useState('');
+  const [sending, setSending] = useState(false);
+  const [hp, setHp] = useState('');
   const letters = brand.name.toUpperCase().split('');
 
   return (
@@ -35,15 +39,18 @@ export default function Footer() {
 
             <form
               className={styles.news}
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
+                if (sending) return;
                 if (!/^\S+@\S+\.\S+$/.test(email)) return setNewsError('Please enter a valid email address.');
                 if (!agree) return setNewsError('Please tick the box to give your consent.');
                 setNewsError('');
                 // Proof of consent (DPDP Act s.6(10)) — send with the subscription.
                 const consentRecord = makeConsentRecord(['insights'], 'footer');
-                // TODO: send { email, consentRecord } to your email service.
-                void consentRecord;
+                setSending(true);
+                const res = await submitForm('/api/newsletter', { email, consentRecord, hp });
+                setSending(false);
+                if (!res.ok) return setNewsError(res.error);
                 setJoined(true);
               }}
             >
@@ -51,7 +58,7 @@ export default function Footer() {
                 Monthly funding insights, in your inbox
               </label>
               {joined ? (
-                <p className={styles.thanks}>Thank you — you are on the list.</p>
+                <p className={styles.thanks}>Thank you — check your inbox for a confirmation.</p>
               ) : (
                 <div className={styles.newsRow}>
                   <input
@@ -76,6 +83,7 @@ export default function Footer() {
                   </span>
                 </label>
               )}
+              <Honeypot value={hp} onChange={setHp} />
               {newsError && <p className={styles.newsError} role="alert">{newsError}</p>}
             </form>
           </div>
@@ -131,13 +139,15 @@ export default function Footer() {
         <div className={styles.bottom}>
           <span>© {new Date().getFullYear()} {brand.name} — a product of {brand.company}. All rights reserved.</span>
           <div className={styles.social}>
-            <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/company/businezexcellence-com/" target="_blank" rel="noreferrer" aria-label="Businezexcellence on LinkedIn">
               <Icon name="linkedin" size={18} />
             </a>
-            <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X">
-              <Icon name="x" size={16} />
+            <a href="https://www.youtube.com/@businezexcellence" target="_blank" rel="noreferrer" aria-label="Businezexcellence on YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
+              </svg>
             </a>
-            <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <a href="https://www.instagram.com/businezexcellence/" target="_blank" rel="noreferrer" aria-label="Businezexcellence on Instagram">
               <Icon name="instagram" size={18} />
             </a>
           </div>

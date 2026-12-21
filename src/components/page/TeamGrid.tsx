@@ -1,36 +1,57 @@
 'use client';
 
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import SectionHeading from '@/components/ui/SectionHeading';
 import styles from './TeamGrid.module.css';
 
-export default function TeamGrid({ team }: { team: readonly { name: string; role: string }[] }) {
+export type TeamMember = {
+  name: string;
+  role: string;
+  image?: string;
+  credentials?: string;
+  bio?: string;
+  linkedin?: string;
+};
+
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+export default function TeamGrid({ team }: { team: readonly TeamMember[] }) {
   return (
     <section data-section="team" className={`section-pad ${styles.section}`}>
       <div className="inner">
-        <SectionHeading eyebrow="The team" title="People behind the *current.*" align="center" />
-        <div className={styles.grid}>
+        <SectionHeading eyebrow="The team" title="People behind the *desk.*" align="center" />
+        <div className={styles.list}>
           {team.map((m, i) => (
-            <motion.div
-              key={m.role}
-              className={styles.card}
-              initial={{ opacity: 0, y: 60, rotate: i % 2 ? 3 : -3 }}
-              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+            <motion.article
+              key={m.name}
+              className={styles.member}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 1, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 1, delay: i * 0.1, ease }}
             >
-              <div className={styles.photo} aria-hidden="true">
-                <span>{m.name.replace(/[^A-Za-z]/g, '').slice(0, 1) || 'T'}</span>
-                <svg viewBox="0 0 200 200" preserveAspectRatio="none">
-                  <path d={`M0 ${150 - i * 10} C 60 ${90 + i * 8}, 120 ${190 - i * 6}, 200 ${110 + i * 5}`} stroke="rgba(158, 230, 210, .5)" strokeWidth="18" fill="none" strokeLinecap="round" />
-                </svg>
+              <div className={styles.photo}>
+                {m.image ? (
+                  <Image src={m.image} alt={`${m.name}, ${m.role}`} fill sizes="(max-width: 800px) 70vw, 320px" style={{ objectFit: 'cover' }} />
+                ) : (
+                  <span aria-hidden="true">{m.name.slice(0, 1)}</span>
+                )}
               </div>
-              <div className={styles.name}>{m.name}</div>
-              <div className={styles.role}>{m.role}</div>
-            </motion.div>
+              <div className={styles.info}>
+                <h3 className={styles.name}>{m.name}</h3>
+                <div className={styles.role}>{m.role}</div>
+                {m.credentials && <div className={styles.creds}>{m.credentials}</div>}
+                {m.bio && <p className={styles.bio}>{m.bio}</p>}
+                {m.linkedin && (
+                  <a className={styles.link} href={m.linkedin} target="_blank" rel="noreferrer">
+                    LinkedIn profile ↗
+                  </a>
+                )}
+              </div>
+            </motion.article>
           ))}
         </div>
-        <p className={styles.note}>Replace the placeholders with real names and photos (put images in /public/images/team).</p>
       </div>
     </section>
   );

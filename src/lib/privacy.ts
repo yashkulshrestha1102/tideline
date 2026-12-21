@@ -9,6 +9,7 @@ export const NOTICE_EFFECTIVE = '21 December 2026';
 
 export const fiduciary = {
   name: 'Businezexcellence StartX LLP',
+  address: 'Anthurium Office Space, Sector 73, Noida, Uttar Pradesh 201307, India',
   product: 'Raisedesk',
   website: 'https://raisedesk.businezexcellence.com',
 } as const;
@@ -86,7 +87,7 @@ export const purposes: Purpose[] = [
   {
     id: 'account',
     title: 'Your Raisedesk account',
-    where: 'Sign in',
+    where: 'Sign in (opening to early-access members)',
     data: ['Email address', 'Password (stored only as a secure hash)', 'Sign-in time'],
     purpose: 'To let you sign in securely and keep your matches, intros and data room in one place.',
     basis: 'Your consent, given when you create your account (Section 6)',
@@ -109,7 +110,7 @@ export const purposes: Purpose[] = [
 /** Section 8(2): Data Processors that handle personal data for us. */
 export const processors = [
   { name: 'Vercel Inc.', role: 'Website hosting and server logs', location: 'Global (incl. USA)' },
-  { name: 'Google LLC (Google Workspace)', role: 'Our business email: receives and stores the messages, data requests and grievances you email us, and our replies', location: 'Global (incl. USA)' },
+  { name: 'Google LLC (Google Workspace)', role: 'Our business email: receives the forms you submit on this site (contact, early access, newsletter, data requests) and the emails you send us, and sends our replies and confirmations', location: 'Global (incl. USA)' },
   { name: 'Google LLC (Google Fonts)', role: 'Delivers the typefaces used on this site, only if you allow it in Privacy choices; receives your IP address and browser details', location: 'Global (incl. USA)' },
 ] as const;
 

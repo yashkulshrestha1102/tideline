@@ -3,7 +3,9 @@ import MatchWizard from '@/components/forms/MatchWizard';
 
 export const metadata: Metadata = {
   title: 'Get matched',
-  description: 'Create your Raisedesk profile in four quick steps and get your first matches.',
+  description:
+    'Apply for Raisedesk early access in four short steps. Our team reviews every profile and emails your matches.',
+  alternates: { canonical: '/get-matched' },
 };
 
 export default function GetMatchedPage() {

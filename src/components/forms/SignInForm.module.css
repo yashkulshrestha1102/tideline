@@ -148,3 +148,38 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.badge {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--teal) 18%, transparent);
+  color: var(--mint);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.steps {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15.5px;
+  color: var(--muted);
+}
+.steps li svg {
+  color: var(--mint);
+  flex: none;
+}
+.actions {
+  margin-top: 30px;
+  display: grid;
+  gap: 12px;
+}

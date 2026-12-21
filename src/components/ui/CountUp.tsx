@@ -9,14 +9,18 @@ type Props = {
   delay?: number;
   suffix?: string;
   className?: string;
+  /** Start value (e.g. a year counts up from a few years before). */
+  from?: number;
+  /** Use thousands separators (off for years). */
+  group?: boolean;
 };
 
 /** Counts from 0 to `to` the first time it scrolls into view. */
-export default function CountUp({ to, duration = 1.8, delay = 0, suffix = '', className }: Props) {
+export default function CountUp({ to, duration = 1.8, delay = 0, suffix = '', className, from = 0, group = true }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });
   const reduce = useReducedMotion();
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(from);
 
   useEffect(() => {
     if (!inView) return;
@@ -24,18 +28,18 @@ export default function CountUp({ to, duration = 1.8, delay = 0, suffix = '', cl
       setValue(to);
       return;
     }
-    const controls = animate(0, to, {
+    const controls = animate(from, to, {
       duration,
       delay,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (v) => setValue(v),
     });
     return () => controls.stop();
-  }, [inView, reduce, to, duration, delay]);
+  }, [inView, reduce, to, duration, delay, from]);
 
   return (
     <span ref={ref} className={className} style={{ fontVariantNumeric: 'tabular-nums' }}>
-      {Math.round(value).toLocaleString('en-US')}
+      {group ? Math.round(value).toLocaleString('en-US') : Math.round(value)}
       {suffix}
     </span>
   );

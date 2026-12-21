@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Hero from '@/components/sections/Hero';
 import Journey from '@/components/sections/Journey';
 import Statement from '@/components/sections/Statement';
@@ -7,6 +8,8 @@ import ToolkitScroller from '@/components/sections/ToolkitScroller';
 import Stories from '@/components/sections/Stories';
 import Faq from '@/components/sections/Faq';
 import CtaBand from '@/components/sections/CtaBand';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default function HomePage() {
   return (

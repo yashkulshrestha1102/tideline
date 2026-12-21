@@ -6,6 +6,8 @@ import styles from './Stories.module.css';
 
 /** Auto-scrolling row of story cards (pauses on hover). */
 export default function Stories() {
+  // Hidden until real, approved stories are added in lib/site.ts.
+  if (stories.items.length === 0) return null;
   const loop = [...stories.items, ...stories.items];
   return (
     <section data-section="stories" id="stories" className={styles.section}>

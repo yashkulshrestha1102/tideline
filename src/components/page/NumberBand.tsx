@@ -21,7 +21,7 @@ export default function NumberBand({ items }: { items: readonly NumberItem[] }) 
           >
             <div className={styles.num}>
               {it.prefix}
-              <CountUp to={it.value} />
+              <CountUp to={it.value} from={it.value > 1900 && it.value < 2100 ? it.value - 25 : 0} group={!(it.value > 1900 && it.value < 2100)} />
               <span className={styles.suffix}>{it.suffix}</span>
             </div>
             <div className={styles.label}>{it.label}</div>

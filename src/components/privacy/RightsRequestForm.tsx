@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Icon } from '@/components/ui/Icons';
 import { grievanceOfficer as g, rights, type RightId } from '@/lib/privacy';
+import { submitForm } from '@/lib/submit';
+import Honeypot from '@/components/forms/Honeypot';
 import f from '@/components/forms/forms.module.css';
 import s from './rights.module.css';
 
@@ -11,21 +13,24 @@ const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /**
  * Data Principal request form (DPDP Act s.11–14, s.6(4), Rule 14).
- * There is no backend yet, so it prepares an email to the Grievance Officer
- * with a reference number. Swap `send()` for an API call when a backend exists.
+ * Sends the request to /api/rights (emailed to the Grievance Officer with an automatic
+ * acknowledgement). If that fails, it opens a ready-made email instead.
  */
 export default function RightsRequestForm() {
   const [type, setType] = useState<RightId>('access');
   const [form, setForm] = useState({ name: '', email: '', details: '', nominee: '', nomineeEmail: '', relation: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [sent, setSent] = useState<{ ref: string; href: string } | null>(null);
+  const [sent, setSent] = useState<{ ref: string; href: string; mode: 'api' | 'mail' } | null>(null);
+  const [sending, setSending] = useState(false);
+  const [hp, setHp] = useState('');
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((x) => ({ ...x, [k]: e.target.value }));
 
   const right = rights.find((r) => r.id === type)!;
 
-  const send = (e: React.FormEvent) => {
+  const send = async (e: React.FormEvent) => {
+    if (sending) return;
     e.preventDefault();
     const errs: Record<string, string> = {};
     if (!form.name.trim()) errs.name = 'Please enter your name.';
@@ -52,9 +57,16 @@ export default function RightsRequestForm() {
     ].filter((l, i, a) => l !== '' || a[i - 1] !== '');
     const subject = `[${ref}] Raisedesk data request: ${right.title}`;
     const href = `mailto:${g.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-    // TODO: when a backend exists, POST the request instead and email the user an acknowledgement.
+    setSending(true);
+    const res = await submitForm('/api/rights', { type, ...form, ref, hp });
+    setSending(false);
+    if (res.ok) {
+      setSent({ ref, href, mode: 'api' });
+      return;
+    }
+    // Backend not available: fall back to a ready-made email so the request is never lost.
     window.location.href = href;
-    setSent({ ref, href });
+    setSent({ ref, href, mode: 'mail' });
   };
 
   return (
@@ -63,15 +75,27 @@ export default function RightsRequestForm() {
         {sent ? (
           <motion.div key="sent" className={s.sent} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
             <span className={s.tick}><Icon name="check" size={30} stroke={2.4} /></span>
-            <h3>Your email is ready to send</h3>
-            <p>
-              Your email app should have opened with the request filled in. Press <b>Send</b> there to submit it.
-              Your reference number is <b>{sent.ref}</b>.
-            </p>
-            <p>
-              Email app did not open? <a href={sent.href}>Try again</a>, or write to{' '}
-              <a href={`mailto:${g.email}`}>{g.email}</a> and quote your reference.
-            </p>
+            {sent.mode === 'api' ? (
+              <>
+                <h3>Request received</h3>
+                <p>
+                  Your request has reached our Grievance Officer. Your reference number is <b>{sent.ref}</b>, and a
+                  confirmation is on its way to your email.
+                </p>
+              </>
+            ) : (
+              <>
+                <h3>Your email is ready to send</h3>
+                <p>
+                  Your email app should have opened with the request filled in. Press <b>Send</b> there to submit it. Your
+                  reference number is <b>{sent.ref}</b>.
+                </p>
+                <p>
+                  Email app did not open? <a href={sent.href}>Try again</a>, or write to{' '}
+                  <a href={`mailto:${g.email}`}>{g.email}</a> and quote your reference.
+                </p>
+              </>
+            )}
             <p className={s.small}>We acknowledge requests {g.acknowledge} and may ask you to confirm your identity before acting.</p>
             <button type="button" className="btn btn-ghost" onClick={() => setSent(null)}>Make another request</button>
           </motion.div>
@@ -139,8 +163,9 @@ export default function RightsRequestForm() {
               We will reply to the email above.
             </p>
 
-            <button type="submit" className={`btn btn-primary ${f.submit}`}>
-              Prepare my request <ArrowRight className="arrow" />
+            <Honeypot value={hp} onChange={setHp} />
+            <button type="submit" className={`btn btn-primary ${f.submit}`} disabled={sending}>
+              {sending ? 'Sending…' : 'Send my request'} <ArrowRight className="arrow" />
             </button>
           </motion.form>
         )}

@@ -1,11 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Icon } from '@/components/ui/Icons';
 import ConsentFields, { consentError, emptyConsent } from '@/components/privacy/ConsentFields';
 import { makeConsentRecord, type Purpose } from '@/lib/privacy';
+import { submitForm } from '@/lib/submit';
+import Honeypot from './Honeypot';
 import f from './forms.module.css';
 import styles from './MatchWizard.module.css';
 
@@ -38,6 +40,8 @@ export default function MatchWizard() {
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
   const [consent, setConsent] = useState(emptyConsent);
+  const [sending, setSending] = useState(false);
+  const [hp, setHp] = useState('');
 
   const isFounder = d.role !== 'investor';
   const toggle = (k: 'sectors' | 'regions', v: string) =>
@@ -53,7 +57,8 @@ export default function MatchWizard() {
     return '';
   };
 
-  const next = () => {
+  const next = async () => {
+    if (sending) return;
     const err = validate();
     setError(err);
     if (err) return;
@@ -61,9 +66,13 @@ export default function MatchWizard() {
       // Proof of consent (DPDP Act s.6(10)): one entry per purpose the user ticked.
       const ids: Purpose['id'][] = consent.insights ? ['matching', 'insights'] : ['matching'];
       const consentRecord = makeConsentRecord(ids, '/get-matched');
-      // TODO: send `d` and `consentRecord` to your backend here, e.g.
-      // fetch('/api/match', { method: 'POST', body: JSON.stringify({ ...d, consentRecord }) })
-      void consentRecord;
+      setSending(true);
+      const res = await submitForm('/api/match', { ...d, consentRecord, hp });
+      setSending(false);
+      if (!res.ok) {
+        setError(res.error);
+        return;
+      }
       setDone(true);
       return;
     }
@@ -90,7 +99,7 @@ export default function MatchWizard() {
           <h1 className={styles.title}>
             Let’s find your <em className="accent">match.</em>
           </h1>
-          <p className={styles.sub}>Four quick steps. About two minutes.</p>
+          <p className={styles.sub}>Early access · Four quick steps · About two minutes</p>
         </motion.div>
 
         <motion.div
@@ -100,7 +109,7 @@ export default function MatchWizard() {
           transition={{ duration: 1.1, delay: 0.7, ease }}
         >
           {done ? (
-            <Done name={d.name} isFounder={isFounder} />
+            <Done name={d.name} email={d.email} isFounder={isFounder} />
           ) : (
             <>
               {/* progress */}
@@ -212,8 +221,9 @@ export default function MatchWizard() {
                 <button type="button" className={`btn btn-ghost ${styles.navBtn}`} onClick={back} disabled={step === 0}>
                   Back
                 </button>
-                <button type="button" className={`btn btn-primary ${styles.navBtn}`} onClick={next}>
-                  {step === STEPS.length - 1 ? 'Find my matches' : 'Continue'} <ArrowRight className="arrow" />
+                <Honeypot value={hp} onChange={setHp} />
+                <button type="button" className={`btn btn-primary ${styles.navBtn}`} onClick={next} disabled={sending}>
+                  {step === STEPS.length - 1 ? (sending ? 'Sending…' : 'Apply for early access') : 'Continue'} <ArrowRight className="arrow" />
                 </button>
               </div>
             </>
@@ -244,14 +254,8 @@ function Chips({ label, options, isOn, onPick }: {
   );
 }
 
-/** Finish screen: a short "scanning" animation, then a confirmation. */
-function Done({ name, isFounder }: { name: string; isFounder: boolean }) {
-  const [scanning, setScanning] = useState(true);
-  useEffect(() => {
-    const t = window.setTimeout(() => setScanning(false), 2600);
-    return () => window.clearTimeout(t);
-  }, []);
-
+/** Finish screen: confirms the application really reached the team. */
+function Done({ name, email, isFounder }: { name: string; email: string; isFounder: boolean }) {
   return (
     <div className={styles.done}>
       <div className={styles.radar} aria-hidden="true">
@@ -259,32 +263,21 @@ function Done({ name, isFounder }: { name: string; isFounder: boolean }) {
           <span key={i} className={styles.pulse} style={{ animationDelay: `${i * 0.6}s` }} />
         ))}
         <span className={styles.radarCore}>
-          {scanning ? <Icon name="search" size={34} /> : <Icon name="check" size={36} stroke={2.4} />}
+          <Icon name="check" size={36} stroke={2.4} />
         </span>
       </div>
-      <AnimatePresence mode="wait">
-        {scanning ? (
-          <motion.div key="scan" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <h2 className={styles.doneTitle}>Reading your profile…</h2>
-            <p className={styles.doneText}>
-              Comparing it against {isFounder ? 'investor theses' : 'startup profiles'} on stage, sector, size and region.
-            </p>
-          </motion.div>
-        ) : (
-          <motion.div key="ok" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
-            <h2 className={styles.doneTitle}>You’re in, {name.split(' ')[0]}.</h2>
-            <p className={styles.doneText}>
-              We’re preparing your first {isFounder ? 'investor' : 'startup'} matches and will email them to you within 24 hours.
-            </p>
-            <div className={styles.doneActions}>
-              <Link href="/" className="btn btn-primary">Back to home <ArrowRight className="arrow" /></Link>
-              <Link href={isFounder ? '/founders' : '/investors'} className="btn btn-ghost">
-                Explore {isFounder ? 'founder' : 'investor'} tools
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
+        <h2 className={styles.doneTitle}>You’re on the list, {name.split(' ')[0]}.</h2>
+        <p className={styles.doneText}>
+          Your early-access application has reached our team, and a confirmation is on its way to {email}. We review every
+          profile personally and will email your first {isFounder ? 'investor' : 'startup'} shortlist there, with the reasons
+          behind each match.
+        </p>
+        <div className={styles.doneActions}>
+          <Link href="/" className="btn btn-primary">Back to home <ArrowRight className="arrow" /></Link>
+          <Link href="/insights" className="btn btn-ghost">Read founder guides</Link>
+        </div>
+      </motion.div>
     </div>
   );
 }
