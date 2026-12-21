@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: a.title,
     description: a.description,
     alternates: { canonical: `/insights/${a.slug}` },
-    openGraph: { type: 'article', title: a.title, description: a.description, publishedTime: a.published, images: ['/og-image.jpg'] },
-    twitter: { card: 'summary_large_image', title: a.title, description: a.description, images: ['/og-image.jpg'] },
+    openGraph: { type: 'article', title: a.title, description: a.description, publishedTime: a.published, images: ['/og-image-v2.jpg'] },
+    twitter: { card: 'summary_large_image', title: a.title, description: a.description, images: ['/og-image-v2.jpg'] },
   };
 }
 
@@ -84,7 +84,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
     datePublished: a.published,
     dateModified: a.published,
     mainEntityOfPage: `${siteUrl}/insights/${a.slug}`,
-    image: `${siteUrl}/og-image.jpg`,
+    image: `${siteUrl}/og-image-v2.jpg`,
     author: { '@type': 'Organization', name: 'Raisedesk', url: siteUrl },
     publisher: { '@type': 'Organization', name: 'Businezexcellence StartX LLP', logo: { '@type': 'ImageObject', url: `${siteUrl}/icon-512.png` } },
   };

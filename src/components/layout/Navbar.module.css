@@ -250,3 +250,14 @@
 .trigger {
   position: relative;
 }
+
+/* New logo: scale by height, keep proportions */
+.logo svg {
+  height: 44px;
+  width: auto;
+}
+@media (max-width: 600px) {
+  .logo svg {
+    height: 32px;
+  }
+}
