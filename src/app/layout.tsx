@@ -1,3 +1,4 @@
+import { jsonLd } from '@/lib/jsonld';
 import { siteUrl } from '@/lib/siteUrl';
 import type { Metadata, Viewport } from 'next';
 import SmoothScroll from '@/components/layout/SmoothScroll';
@@ -78,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Google Fonts load only after the visitor allows them (see Privacy choices). */}
         <script dangerouslySetInnerHTML={{ __html: consentBootScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(orgJsonLd) }} />
       </head>
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>

@@ -1,3 +1,4 @@
+import { jsonLd } from '@/lib/jsonld';
 import Link from 'next/link';
 import CtaBand from '@/components/sections/CtaBand';
 import { Icon } from '@/components/ui/Icons';
@@ -7,7 +8,7 @@ import s from './tools.module.css';
 /** Shared page frame for every tool: header, the tool itself, how-to, related tools. */
 export default function ToolShell({ tool, children }: { tool: ToolInfo; children: React.ReactNode }) {
   const related = tools.filter((t) => t.slug !== tool.slug).slice(0, 3);
-  const jsonLd = {
+  const ld = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: tool.title,
@@ -19,7 +20,7 @@ export default function ToolShell({ tool, children }: { tool: ToolInfo; children
   };
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
       <section className={s.head}>
         <div className={s.headInner}>
           <nav className={s.crumbs} aria-label="Breadcrumb">

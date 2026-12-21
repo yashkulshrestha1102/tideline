@@ -10,7 +10,8 @@ export async function submitForm(path: string, body: Record<string, unknown>): P
     const res = await fetch(path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      // _t: ms since the page loaded. People take seconds to fill a form; bots posting directly do not.
+      body: JSON.stringify({ ...body, _t: Math.round(performance.now()) }),
     });
     const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
     if (res.ok && data.ok) return { ok: true };

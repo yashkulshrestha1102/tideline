@@ -75,6 +75,7 @@ const sections: LegalSection[] = [
       'Strictly necessary (always on): hosting, security logs, and remembering your choice. Your choice is saved only in your own browser (local storage, key “rd-consent”) with a receipt number, the date and the notice version. We set no cookies.',
       'Fonts from Google (optional): our typefaces load from Google Fonts only if you say yes. If you say no, the site uses your device’s own fonts and nothing is sent to Google.',
       'You can change or withdraw your choice at any time with the “Privacy choices” button at the bottom of every page. Withdrawing takes effect immediately.',
+      'Our free tools (checklists and calculators) save your progress only in your own browser’s local storage. Nothing you type into a tool is sent to us, and you can clear it with the tool’s Reset button or your browser settings.',
       'If we ever add analytics or any other optional tool, it will appear in Privacy choices and stay off until you allow it.',
     ],
   },
@@ -83,15 +84,17 @@ const sections: LegalSection[] = [
     bullets: [
       'We keep each kind of data only as long as its purpose needs, as listed in “What we collect and why”.',
       'If an account or matching profile is inactive for 3 years, we erase it, and we email you at least 48 hours before we do so that you can log in or contact us to keep it (Rule 8).',
-      'We keep logs of processing, and related traffic data, for at least 1 year as required by Rule 8(3), and then delete them.',
+      'We keep records of processing — every form submission, consent record and data request, with its date, time and IP address — for at least 1 year as required by Rule 8(3), and then delete them.',
       'When a retention period ends, we delete the data or make it permanently anonymous, unless a law requires us to keep it longer.',
     ],
   },
   {
     title: 'How we protect data',
     bullets: [
-      'Encryption of data in transit (HTTPS) and, for stored data, at rest.',
-      'Access limited to the people who need it, with access logs.',
+      'Encryption of data in transit (HTTPS, with HSTS) and, for stored data, at rest.',
+      'Strict browser security headers, including a Content Security Policy that blocks third-party scripts, and protection against framing (clickjacking).',
+      'Forms protected against spam and abuse: input validation, size limits, rate limits and bot checks.',
+      'Access to the mailbox that receives form submissions limited to named team members, with two-step verification.',
       'Logs and monitoring so that we can detect, investigate and fix unauthorised access.',
       'Backups and the ability to continue processing if data is lost or damaged.',
       'Contracts with every Data Processor that require the same safeguards (Rule 6).',

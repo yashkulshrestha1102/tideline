@@ -1,14 +1,14 @@
-import { consentLines, deliver, fail, isEmail, list, str, type ConsentIn } from '@/lib/server/forms';
+import { consentLines, deliver, fail, isEmail, isName, line, list, readJson, str, type ConsentIn } from '@/lib/server/forms';
 
 export const runtime = 'nodejs';
 
 export async function POST(req: Request) {
-  const b = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+  const b = await readJson(req);
   if (!b) return fail(400, 'Invalid request.');
   const role = b.role === 'investor' ? 'investor' : b.role === 'founder' ? 'founder' : '';
-  const name = str(b.name, 120);
+  const name = line(b.name, 80);
   const email = str(b.email, 254);
-  const company = str(b.company, 160);
+  const company = line(b.company, 160);
   const consent = b.consentRecord as ConsentIn | undefined;
   if (!role || !name || !isEmail(email) || !company) return fail(400, 'Please complete every step of the form.');
   if (!consent?.purposes?.includes('matching') || !consent.ageConfirmed) return fail(400, 'Consent is required to create your matching profile.');
@@ -18,6 +18,7 @@ export async function POST(req: Request) {
     req,
     route: 'match',
     honeypot: b.hp,
+    elapsed: b._t,
     subject: `Raisedesk early access: ${isFounder ? 'Founder' : 'Investor'} — ${company} (${name})`,
     replyTo: email,
     rows: [

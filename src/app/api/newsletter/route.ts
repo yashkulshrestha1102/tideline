@@ -1,9 +1,9 @@
-import { consentLines, deliver, fail, isEmail, str, type ConsentIn } from '@/lib/server/forms';
+import { consentLines, deliver, fail, isEmail, line, readJson, str, type ConsentIn } from '@/lib/server/forms';
 
 export const runtime = 'nodejs';
 
 export async function POST(req: Request) {
-  const b = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+  const b = await readJson(req);
   if (!b) return fail(400, 'Invalid request.');
   const email = str(b.email, 254);
   const consent = b.consentRecord as ConsentIn | undefined;
@@ -14,6 +14,7 @@ export async function POST(req: Request) {
     req,
     route: 'newsletter',
     honeypot: b.hp,
+    elapsed: b._t,
     subject: `Raisedesk newsletter: new subscriber — ${email}`,
     replyTo: email,
     rows: [['Email', email], ...consentLines(req, consent)],

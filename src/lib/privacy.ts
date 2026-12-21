@@ -118,7 +118,7 @@ export const purposes: Purpose[] = [
       'To deliver the website, prevent abuse and investigate security incidents. These are server logs kept by our hosting provider; we do not use them for advertising or profiling.',
     basis: 'Reasonable security safeguards required by Section 8(5) and Rule 6',
     consent: '',
-    retention: 'At least 1 year, as required by Rule 8(3), and then deleted.',
+    retention: 'Server logs are kept only for the short period our hosting provider’s service retains them. Records of every form submission, consent and data request (including date, time and IP address) are kept for at least 1 year, as Rule 8(3) requires, and then deleted.',
   },
 ];
 

@@ -1,3 +1,4 @@
+import { jsonLd } from '@/lib/jsonld';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -76,7 +77,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
 
   const relTools = (a.tools ?? []).map((slug) => getTool(slug)).filter((t): t is NonNullable<typeof t> => Boolean(t));
   const related = articles.filter((x) => x.slug !== a.slug).sort((x, y) => Number(y.cat === a.cat) - Number(x.cat === a.cat)).slice(0, 3);
-  const jsonLd = {
+  const ld = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: a.title,
@@ -91,7 +92,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
 
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
       <article className={s.article}>
         <header className={s.head}>
           <nav className={s.crumbs} aria-label="Breadcrumb">

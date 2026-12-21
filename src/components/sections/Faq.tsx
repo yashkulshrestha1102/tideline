@@ -1,5 +1,6 @@
 'use client';
 
+import { jsonLd } from '@/lib/jsonld';
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -28,7 +29,7 @@ export default function Faq({ items = faq.items, eyebrow = faq.eyebrow, title = 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: jsonLd({
               '@context': 'https://schema.org',
               '@type': 'FAQPage',
               mainEntity: items.map((it) => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })),
