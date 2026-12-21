@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { noticeLanguages } from '@/lib/consent-notice';
+import { readConsent } from '@/lib/consent';
 import { NOTICE_EFFECTIVE, NOTICE_VERSION, grievanceOfficer as g } from '@/lib/privacy';
 import s from './notice.module.css';
 
@@ -28,7 +29,8 @@ export default function NoticeViewer() {
 
   useEffect(() => {
     const family = extraFonts[code];
-    if (!family || document.getElementById(`font-${code}`)) return;
+    // Fetch from Google Fonts only if the visitor allowed Google Fonts in Privacy choices.
+    if (!family || !readConsent()?.choices.fonts || document.getElementById(`font-${code}`)) return;
     const link = document.createElement('link');
     link.id = `font-${code}`;
     link.rel = 'stylesheet';

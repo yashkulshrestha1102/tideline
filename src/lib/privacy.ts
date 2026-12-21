@@ -109,8 +109,8 @@ export const purposes: Purpose[] = [
 /** Section 8(2): Data Processors that handle personal data for us. */
 export const processors = [
   { name: 'Vercel Inc.', role: 'Website hosting and server logs', location: 'Global (incl. USA)' },
-  { name: 'Google LLC (Google Fonts)', role: 'Delivers the typefaces used on this site; receives your IP address and browser details', location: 'Global (incl. USA)' },
-  { name: 'Email service provider', role: 'Sends match emails, replies and the optional newsletter (added before these emails go live)', location: 'To be listed here before use' },
+  { name: 'Google LLC (Google Workspace)', role: 'Our business email: receives and stores the messages, data requests and grievances you email us, and our replies', location: 'Global (incl. USA)' },
+  { name: 'Google LLC (Google Fonts)', role: 'Delivers the typefaces used on this site, only if you allow it in Privacy choices; receives your IP address and browser details', location: 'Global (incl. USA)' },
 ] as const;
 
 export const rights = [

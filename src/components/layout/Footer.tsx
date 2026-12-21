@@ -8,6 +8,7 @@ import { brand, footerGroups } from '@/lib/site';
 import { ArrowRight, Icon } from '@/components/ui/Icons';
 import Logo from '@/components/ui/Logo';
 import { makeConsentRecord } from '@/lib/privacy';
+import { PrivacyChoicesButton } from '@/components/privacy/ConsentBanner';
 import styles from './Footer.module.css';
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -140,6 +141,7 @@ export default function Footer() {
               <Icon name="instagram" size={18} />
             </a>
           </div>
+          <PrivacyChoicesButton className={styles.choices} />
           <button type="button" className={styles.toTop} onClick={() => lenis?.scrollTo(0, { duration: 1.6 })}>
             Back to top <Icon name="arrowUp" size={16} />
           </button>

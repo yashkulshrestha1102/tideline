@@ -6,16 +6,9 @@ import Footer from '@/components/layout/Footer';
 import WaterRipple from '@/components/effects/WaterRipple';
 import DesignerCursor from '@/components/effects/DesignerCursor';
 import { effects } from '@/lib/site';
+import ConsentBanner from '@/components/privacy/ConsentBanner';
+import { consentBootScript } from '@/lib/consent';
 import './globals.css';
-
-// Fonts load straight from Google Fonts in the browser (no build-time download),
-// so Vercel builds never fail on font fetching.
-const FONTS_URL =
-  'https://fonts.googleapis.com/css2' +
-  '?family=DM+Serif+Display:ital@0;1' +
-  '&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500' +
-  '&family=DM+Sans:wght@400;500;600;700' +
-  '&display=swap';
 
 const shareTitle = 'Raisedesk — Capital finds its direction';
 const shareText =
@@ -55,9 +48,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" style={{ colorScheme: 'dark' }}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href={FONTS_URL} />
+        {/* Google Fonts load only after the visitor allows them (see Privacy choices). */}
+        <script dangerouslySetInnerHTML={{ __html: consentBootScript }} />
       </head>
       <body>
         <SmoothScroll>
@@ -66,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <WaterRipple />
           {effects.designerCursor && <DesignerCursor />}
+          <ConsentBanner />
         </SmoothScroll>
       </body>
     </html>

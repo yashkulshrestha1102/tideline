@@ -60,7 +60,7 @@ const sections: LegalSection[] = [
   },
   {
     title: 'Who we share data with',
-    body: 'We never sell personal data and we do not share it for advertising. Introductions between founders and investors happen only after you approve them, and then only the profile details you choose to share are sent. We use the Data Processors below under written contracts that require them to protect the data and use it only on our instructions (Section 8(2)). We may also disclose data where a law or a lawful order of a court or government authority requires it.',
+    body: 'We never sell personal data and we do not share it for advertising. The list below names every Data Processor we use today; we update it before adding a new one. Introductions between founders and investors happen only after you approve them, and then only the profile details you choose to share are sent. We use the Data Processors below under written contracts that require them to protect the data and use it only on our instructions (Section 8(2)). We may also disclose data where a law or a lawful order of a court or government authority requires it.',
     content: <ProcessorTable />,
   },
   {
@@ -68,8 +68,15 @@ const sections: LegalSection[] = [
     body: 'Some of our processors store or handle data on servers outside India. We transfer personal data outside India only as permitted by Section 16 of the DPDP Act and never to a country the Central Government has restricted.',
   },
   {
-    title: 'Cookies and tracking',
-    body: 'Raisedesk does not use advertising cookies, analytics trackers or tracking pixels, and we do not build profiles of visitors. The site sets no non-essential cookies, so there is nothing to accept or reject. If we ever add analytics, we will update this policy and ask for your consent first.',
+    title: 'Cookies, storage and Privacy choices',
+    bullets: [
+      'We use no advertising cookies, analytics trackers or tracking pixels, and we do not build profiles of visitors.',
+      'On your first visit a Privacy choices panel asks, purpose by purpose, before anything optional loads. Reject is as easy as Accept.',
+      'Strictly necessary (always on): hosting, security logs, and remembering your choice. Your choice is saved only in your own browser (local storage, key “rd-consent”) with a receipt number, the date and the notice version. We set no cookies.',
+      'Fonts from Google (optional): our typefaces load from Google Fonts only if you say yes. If you say no, the site uses your device’s own fonts and nothing is sent to Google.',
+      'You can change or withdraw your choice at any time with the “Privacy choices” button at the bottom of every page. Withdrawing takes effect immediately.',
+      'If we ever add analytics or any other optional tool, it will appear in Privacy choices and stay off until you allow it.',
+    ],
   },
   {
     title: 'How long we keep data',
