@@ -4,6 +4,7 @@ import Journey from '@/components/sections/Journey';
 import Statement from '@/components/sections/Statement';
 import AiMatching from '@/components/sections/AiMatching';
 import AudienceSplit from '@/components/sections/AudienceSplit';
+import DealSupport from '@/components/sections/DealSupport';
 import ToolkitScroller from '@/components/sections/ToolkitScroller';
 import Stories from '@/components/sections/Stories';
 import Faq from '@/components/sections/Faq';
@@ -19,6 +20,7 @@ export default function HomePage() {
       <Statement />
       <AiMatching />
       <AudienceSplit />
+      <DealSupport />
       <ToolkitScroller />
       <Stories />
       <Faq />

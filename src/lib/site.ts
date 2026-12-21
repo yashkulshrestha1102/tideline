@@ -25,6 +25,7 @@ export const navGroups: NavGroup[] = [
       { label: 'Overview', href: '/founders' },
       { label: 'Pitch room', href: '/founders#pitch-room' },
       { label: 'Data room', href: '/founders#data-room' },
+      { label: 'Deal support', href: '/founders#deal-support' },
       { label: 'Founder toolkit', href: '/founders#founder-tools' },
     ],
   },
@@ -60,6 +61,7 @@ export const footerGroups: NavGroup[] = [
     label: 'Solutions',
     items: [
       { label: 'For founders', href: '/founders' },
+      { label: 'Deal support', href: '/founders#deal-support' },
       { label: 'For investors', href: '/investors' },
       { label: 'Get matched', href: '/get-matched' },
     ],
@@ -184,6 +186,38 @@ export const audience = {
   },
 };
 
+// Services by the Businezexcellence team once an investor is interested.
+export const dealSupport = {
+  eyebrow: 'Businezexcellence makes founders’ life easy',
+  title: 'We handle the *deal* *work.* You keep *building.*',
+  text: 'Raisedesk is backed by the corporate law and company secretarial team at Businezexcellence StartX LLP. When an investor says yes, we stay with you through the conversations, the paperwork and the closing.',
+  items: [
+    {
+      icon: 'handshake',
+      title: 'Transaction support',
+      text: 'From term sheet to money in the bank: closing checklists, board and shareholder approvals, share allotment, and the ROC and FEMA filings, coordinated end to end.',
+    },
+    {
+      icon: 'chat',
+      title: 'Discussions with investors',
+      text: 'We prepare you for every investor conversation, join the calls with you, keep a record of what was agreed and follow up so nothing slips.',
+    },
+    {
+      icon: 'doc',
+      title: 'Shareholders’ agreement review',
+      text: 'Clause-by-clause review of the term sheet, SHA and SSA: valuation, liquidation preference, anti-dilution, board seats, vesting, drag and tag. Explained in plain language before you sign.',
+    },
+    {
+      icon: 'phone',
+      title: 'Calls on your behalf',
+      text: 'With your written authority, we take diligence and coordination calls with investors, their lawyers and auditors, and report back to you after each one.',
+    },
+  ],
+  note: 'Deal support is provided by Businezexcellence StartX LLP under a separate written engagement that sets out the scope and fees. It is legal and company secretarial support, not investment advice.',
+  primary: { label: 'Talk to us about your round', href: '/contact?topic=Deal%20support' },
+  secondary: { label: 'Meet the team', href: '/about' },
+} as const;
+
 export const toolkit = {
   eyebrow: 'The founder toolkit',
   title: 'Everything the raise needs, *nothing* *it* *doesn’t.*',
@@ -210,7 +244,8 @@ export const faq = {
   items: [
     { q: 'How does the AI decide which investors fit me?', a: 'It compares your profile — stage, sector, traction, round size, geography and impact goals — against each investor’s stated thesis and past deals, then shows the score and the reasons behind it.' },
     { q: 'How quickly will I see my first matches?', a: 'Raisedesk is in early access. Our team reviews every profile personally and emails you a ranked shortlist with the reasons behind each match. We will tell you when to expect it after you apply.' },
-    { q: 'What does it cost?', a: 'Early access is free for founders and investors. If we introduce paid plans later, we will publish the fees first and nobody is charged without agreeing to them.' },
+    { q: 'Can you help after an investor says yes?', a: 'Yes. The Businezexcellence StartX LLP team can support the whole transaction: investor discussions, reviewing the term sheet and shareholders’ agreement, taking coordination calls on your behalf, and the filings needed to close. This is a separate engagement with its own scope and fees.' },
+    { q: 'What does it cost?', a: 'Matching and introductions are free during early access. Deal support (transaction work, SHA review, investor calls) is quoted separately before you engage us, and nobody is charged without agreeing to it first.' },
     { q: 'Are introductions really warm?', a: 'Yes. Investors opt in after seeing your summary, so every introduction starts with mutual interest rather than a cold email.' },
     { q: 'Who sees my information?', a: 'Only the Raisedesk team, to prepare your matches. Investors see your details only after you approve an introduction. You can ask us to correct or delete your data, or withdraw consent, at any time on the Your data rights page.' },
   ],

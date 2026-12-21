@@ -32,7 +32,7 @@ export const board = {
 
 /** Rule 3(a)–(b): an itemised description of personal data, each with its specific purpose. */
 export type Purpose = {
-  id: 'matching' | 'enquiry' | 'insights' | 'account' | 'security';
+  id: 'matching' | 'enquiry' | 'insights' | 'account' | 'dealsupport' | 'security';
   title: string;
   where: string;
   data: string[];
@@ -93,6 +93,21 @@ export const purposes: Purpose[] = [
     basis: 'Your consent, given when you create your account (Section 6)',
     consent: 'use my email and password to create and secure my Raisedesk account.',
     retention: 'While your account is active. Deleted when you close it or after 3 years of inactivity, with 48 hours’ notice.',
+  },
+  {
+    id: 'dealsupport',
+    title: 'Deal support (only if you engage us)',
+    where: 'Separate engagement with Businezexcellence StartX LLP',
+    data: [
+      'Your name, contact details and role',
+      'Company documents you share: term sheet, shareholders’ agreement, cap table, financials',
+      'Notes of investor calls we join or take on your behalf',
+    ],
+    purpose:
+      'To provide the transaction support, investor discussions, agreement review and calls you engage us for, and to complete the related company law filings.',
+    basis: 'Your consent, given in the engagement letter (Section 6), and our legal duties for statutory filings',
+    retention: 'For the engagement and then as long as company law and professional record-keeping rules require, after which it is deleted.',
+    consent: 'use the information and documents I share to provide the deal support I have engaged Businezexcellence StartX LLP for.',
   },
   {
     id: 'security',

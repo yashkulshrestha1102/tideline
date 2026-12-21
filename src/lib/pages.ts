@@ -106,6 +106,7 @@ export const foundersPage = {
     ] satisfies GridItem[],
   },
   faq: [
+    { q: 'Can someone handle investor calls and the SHA for me?', a: 'Yes. Our deal support team at Businezexcellence StartX LLP can join or take investor calls on your behalf, review the term sheet and shareholders’ agreement clause by clause, and run the transaction through to closing and filings. It is a separate engagement, quoted before you start.' },
     { q: 'Do I need a pitch deck to start?', a: 'No. The guided profile is enough to generate your first matches. You can add a deck any time.' },
     { q: 'Which stages do you support?', a: 'Pre-seed, seed and Series A rounds across most sectors.' },
     { q: 'Can investors see my profile without permission?', a: 'Investors see a short summary only. Full details and documents are shared after you accept an introduction.' },
@@ -223,5 +224,5 @@ export const contactPage = {
     { icon: 'phone', label: 'Phone', value: '+91 88001 38008', href: 'tel:+918800138008' },
     { icon: 'pin', label: 'Office', value: 'Businezexcellence StartX LLP, Anthurium Office Space, Sector 73, Noida, Uttar Pradesh 201307', href: 'https://www.google.com/maps/search/?api=1&query=Anthurium+Office+Space+Sector+73+Noida' },
   ],
-  topics: ['I’m a founder', 'I’m an investor', 'Partnerships', 'Press', 'Something else'],
+  topics: ['I’m a founder', 'I’m an investor', 'Deal support', 'Partnerships', 'Press', 'Something else'],
 };

@@ -1,0 +1,103 @@
+.section {
+  background:
+    radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--teal) 14%, transparent), transparent 70%),
+    var(--bg);
+  scroll-margin-top: var(--nav-h);
+}
+.lead {
+  max-width: 760px;
+  margin: 22px auto 0;
+  text-align: center;
+  font-size: 17.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.grid {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.cell {
+  display: flex;
+}
+.card {
+  width: 100%;
+  min-height: 300px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--teal) 20%, transparent);
+  color: var(--mint);
+}
+.num {
+  font-family: var(--f-display);
+  font-size: 30px;
+  font-style: italic;
+  color: color-mix(in srgb, var(--ink-2) 28%, transparent);
+}
+.title {
+  margin: 26px 0 0;
+  font: 400 26px / 1.2 var(--f-display);
+  color: var(--ink);
+}
+.text {
+  margin: 12px 0 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.foot {
+  margin-top: 44px;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.btn {
+  height: 54px;
+  padding: 0 26px;
+  font-size: 16px;
+}
+.note {
+  max-width: 720px;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--subtle);
+}
+
+/* dark text on the teal cards for readable contrast */
+.onTeal .title {
+  color: #04140f;
+}
+.onTeal .text {
+  color: rgba(4, 20, 15, 0.82);
+}
+.onTeal .icon {
+  background: rgba(4, 20, 15, 0.14);
+  color: #04140f;
+}
+.onTeal .num {
+  color: rgba(4, 20, 15, 0.35);
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Icon } from '@/components/ui/Icons';
 import ConsentFields, { consentError, emptyConsent } from '@/components/privacy/ConsentFields';
@@ -15,6 +15,12 @@ const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function ContactForm({ channels, topics }: { channels: readonly Channel[]; topics: readonly string[] }) {
   const [topic, setTopic] = useState(topics[0]);
+
+  // /contact?topic=Deal%20support pre-selects that topic.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('topic');
+    if (q && topics.includes(q)) setTopic(q);
+  }, [topics]);
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [consent, setConsent] = useState(emptyConsent);
