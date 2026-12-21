@@ -1,3 +1,4 @@
+import { siteUrl } from '@/lib/siteUrl';
 import type { Metadata, Viewport } from 'next';
 import SmoothScroll from '@/components/layout/SmoothScroll';
 import Navbar from '@/components/layout/Navbar';
@@ -15,14 +16,6 @@ const FONTS_URL =
   '&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500' +
   '&family=DM+Sans:wght@400;500;600;700' +
   '&display=swap';
-
-// Public address of the site, used for link previews (WhatsApp, LinkedIn, X, Slack…).
-// On Vercel this follows the production domain automatically; set NEXT_PUBLIC_SITE_URL to override.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'http://localhost:3000');
 
 const shareTitle = 'Raisedesk — Capital finds its direction';
 const shareText =
