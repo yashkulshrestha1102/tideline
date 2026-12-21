@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/page/PageHero';
-import { Icon, type IconName } from '@/components/ui/Icons';
 import { GrievanceCard } from '@/components/privacy/PrivacyBlocks';
 import RightsRequestForm from '@/components/privacy/RightsRequestForm';
-import { board, grievanceOfficer as g, rights, type RightId } from '@/lib/privacy';
+import RightsCards from '@/components/privacy/RightsCards';
+import { board, grievanceOfficer as g } from '@/lib/privacy';
 import s from '@/components/privacy/rights.module.css';
 
 export const metadata: Metadata = {
@@ -12,15 +12,6 @@ export const metadata: Metadata = {
   description:
     'Access, correct or delete your personal data, withdraw consent, nominate someone or raise a grievance with Raisedesk under the DPDP Act, 2023.',
   alternates: { canonical: '/your-rights' },
-};
-
-const icons: Record<RightId, IconName> = {
-  access: 'eye',
-  correction: 'doc',
-  erasure: 'shield',
-  withdraw: 'filter',
-  nominate: 'users',
-  grievance: 'chat',
 };
 
 export default function YourRightsPage() {
@@ -39,18 +30,7 @@ export default function YourRightsPage() {
       <section data-section="rights" className={`section-pad ${s.section}`}>
         <div className={s.inner}>
           <div className="eyebrow">Your rights</div>
-          <div className={s.grid}>
-            {rights.map((r) => (
-              <div key={r.id} className={s.card}>
-                <span className={s.cardIcon}>
-                  <Icon name={icons[r.id]} size={22} />
-                </span>
-                <h3>{r.title}</h3>
-                <p>{r.text}</p>
-                <span className={s.law}>{r.law}</span>
-              </div>
-            ))}
-          </div>
+          <RightsCards />
 
           <div className={s.split}>
             <div className={s.copy}>
@@ -96,7 +76,9 @@ export default function YourRightsPage() {
 
           <p className={s.small} style={{ marginTop: 40 }}>
             Read the full <Link href="/privacy" style={{ color: 'var(--mint)' }}>Privacy policy</Link> and the{' '}
-            <Link href="/consent-notice" style={{ color: 'var(--mint)' }}>Consent Notice</Link> (22 Indian languages).
+            <Link href="/consent-notice" style={{ color: 'var(--mint)' }}>Consent Notice</Link> (22 Indian languages). New to the DPDP Act?
+            Read <a href="https://dpdpa.businezexcellence.com/data-principal-rights" style={{ color: 'var(--mint)' }}>your rights as a Data Principal</a> on our
+            DPDPA compliance hub.
           </p>
         </div>
       </section>

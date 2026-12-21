@@ -101,3 +101,11 @@
 .onTeal .num {
   color: rgba(4, 20, 15, 0.35);
 }
+
+.more {
+  margin-top: auto;
+  padding-top: 16px;
+}
+.onTeal .more {
+  color: #04140f;
+}

@@ -1,10 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import MockVisual, { type MockKind } from '@/components/ui/MockVisual';
 import { SlideIn, SplitReveal } from '@/components/ui/TextEffects';
-import { Icon } from '@/components/ui/Icons';
+import { ArrowRight, Icon } from '@/components/ui/Icons';
 import styles from './FeatureRows.module.css';
 
 export type FeatureRow = {
@@ -16,6 +17,7 @@ export type FeatureRow = {
   text: string;
   bullets: readonly string[];
   visual: MockKind;
+  link?: { label: string; href: string };
 };
 
 /** Alternating rows: copy slides in from one side, product visual from the other. */
@@ -69,6 +71,11 @@ function Row({ row, index }: { row: FeatureRow; index: number }) {
             </motion.li>
           ))}
         </ul>
+        {row.link && (
+          <Link href={row.link.href} className="btn btn-ghost" style={{ marginTop: 28, height: 52, padding: '0 24px' }}>
+            {row.link.label} <ArrowRight className="arrow" />
+          </Link>
+        )}
       </div>
 
       <SlideIn from={reverse ? 'left' : 'right'} distance={120} className={styles.visual}>

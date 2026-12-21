@@ -101,9 +101,15 @@ export default function Footer() {
                 <ul>
                   {g.items.map((it) => (
                     <li key={it.label}>
-                      <Link href={it.href} className={styles.link}>
-                        {it.label}
-                      </Link>
+                      {it.href.startsWith('http') ? (
+                        <a href={it.href} className={styles.link} target="_blank" rel="noopener">
+                          {it.label} ↗
+                        </a>
+                      ) : (
+                        <Link href={it.href} className={styles.link}>
+                          {it.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

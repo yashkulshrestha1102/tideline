@@ -127,6 +127,20 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    title: 'Learn more about the DPDP Act',
+    body: 'Our sister site, the Legal Galaxy DPDPA compliance hub by Businezexcellence StartX LLP, explains the law in plain language:',
+    content: (
+      <ul>
+        <li><a href="https://dpdpa.businezexcellence.com/dpdpa-act">The DPDP Act, 2023 explained</a></li>
+        <li><a href="https://dpdpa.businezexcellence.com/dpdp-rules">DPDP Rules, 2025 and their timelines</a></li>
+        <li><a href="https://dpdpa.businezexcellence.com/rights">Your rights as a Data Principal</a></li>
+        <li><a href="https://dpdpa.businezexcellence.com/obligations">Obligations of Data Fiduciaries</a></li>
+        <li><a href="https://dpdpa.businezexcellence.com/penalties">Penalties under the DPDP Act</a></li>
+        <li><a href="https://dpdpa.businezexcellence.com/glossary">DPDP glossary of key terms</a></li>
+      </ul>
+    ),
+  },
+  {
     title: 'Changes to this policy',
     body: `This version is effective from ${NOTICE_EFFECTIVE}. If we change how we use your data in a significant way, we will update this page and the Consent Notice, change the date, and where the law requires, ask for your consent again. Contact: ${g.email}.`,
   },

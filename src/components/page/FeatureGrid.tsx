@@ -1,11 +1,12 @@
 'use client';
 
 import SectionHeading from '@/components/ui/SectionHeading';
+import Link from 'next/link';
 import SpotlightCard from '@/components/ui/SpotlightCard';
 import { Icon } from '@/components/ui/Icons';
 import styles from './FeatureGrid.module.css';
 
-export type GridItem = { icon: string; title: string; text: string };
+export type GridItem = { icon: string; title: string; text: string; href?: string };
 
 export default function FeatureGrid({ id, eyebrow, title, text, items, dark = false }: {
   id?: string;
@@ -30,8 +31,15 @@ export default function FeatureGrid({ id, eyebrow, title, text, items, dark = fa
               <span className={styles.icon}>
                 <Icon name={it.icon} size={26} />
               </span>
-              <h3 className={styles.title}>{it.title}</h3>
+              <h3 className={styles.title}>
+                {it.href ? (
+                  <Link href={it.href} className="stretch" data-cursor="Open">{it.title}</Link>
+                ) : (
+                  it.title
+                )}
+              </h3>
               <p className={styles.text}>{it.text}</p>
+              {it.href && <span className="more-link">Learn more →</span>}
             </SpotlightCard>
           ))}
         </div>

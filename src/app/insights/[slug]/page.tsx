@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import CtaBand from '@/components/sections/CtaBand';
 import { articles, getArticle, type ArticleBlock } from '@/lib/articles';
 import { siteUrl } from '@/lib/siteUrl';
+import { getTool } from '@/lib/tools';
+import { Icon } from '@/components/ui/Icons';
 import s from './article.module.css';
 
 type Params = { slug: string };
@@ -38,6 +40,23 @@ function Block({ b }: { b: ArticleBlock }) {
       return <ul>{b.items.map((i) => <li key={i}>{i}</li>)}</ul>;
     case 'ol':
       return <ol>{b.items.map((i) => <li key={i}>{i}</li>)}</ol>;
+    case 'links':
+      return (
+        <aside className={s.links}>
+          <b>{b.title}</b>
+          <ul>
+            {b.items.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener' : undefined}>
+                  {l.label}
+                  {l.href.startsWith('http') ? ' ↗' : ''}
+                </a>
+                {l.note && <small> — {l.note}</small>}
+              </li>
+            ))}
+          </ul>
+        </aside>
+      );
     case 'tip':
       return (
         <aside className={s.tip}>
@@ -55,6 +74,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
   const a = getArticle(slug);
   if (!a) return notFound();
 
+  const relTools = (a.tools ?? []).map((slug) => getTool(slug)).filter((t): t is NonNullable<typeof t> => Boolean(t));
   const related = articles.filter((x) => x.slug !== a.slug).sort((x, y) => Number(y.cat === a.cat) - Number(x.cat === a.cat)).slice(0, 3);
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -88,6 +108,28 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
           {a.body.map((b, i) => (
             <Block key={i} b={b} />
           ))}
+          {relTools.length > 0 && (
+            <aside className={s.toolsBox}>
+              <b>Free tools for this topic</b>
+              <div className={s.toolsRow}>
+                {relTools.map((t) => (
+                  <Link key={t.slug} href={`/tools/${t.slug}`} className={s.toolChip}>
+                    <Icon name={t.icon} size={18} /> {t.title}
+                  </Link>
+                ))}
+              </div>
+            </aside>
+          )}
+          {(a.cat === 'Legal' || a.cat === 'Fundraising') && (
+            <aside className={s.dealBox}>
+              <b>Raising now? Let us handle the deal work.</b>
+              <p>
+                Transaction support, investor discussions, term sheet and SHA review, and calls on your behalf — from the corporate law team at
+                Businezexcellence StartX LLP.
+              </p>
+              <Link href="/deal-support" className="btn btn-primary">See deal support</Link>
+            </aside>
+          )}
         </div>
       </article>
 

@@ -25,8 +25,8 @@ export const navGroups: NavGroup[] = [
       { label: 'Overview', href: '/founders' },
       { label: 'Pitch room', href: '/founders#pitch-room' },
       { label: 'Data room', href: '/founders#data-room' },
-      { label: 'Deal support', href: '/founders#deal-support' },
-      { label: 'Founder toolkit', href: '/founders#founder-tools' },
+      { label: 'Deal support', href: '/deal-support' },
+      { label: 'Free tools', href: '/tools' },
     ],
   },
   {
@@ -36,12 +36,14 @@ export const navGroups: NavGroup[] = [
       { label: 'Curated deal flow', href: '/investors#deal-flow' },
       { label: 'Thesis matching', href: '/investors#thesis' },
       { label: 'Due diligence', href: '/investors#diligence' },
+      { label: 'Investor fit score', href: '/tools/investor-fit' },
     ],
   },
   {
     label: 'Insights',
     items: [
       { label: 'Founder guides', href: '/insights' },
+      { label: 'Free tools', href: '/tools' },
       { label: 'About us', href: '/about' },
       { label: 'Contact', href: '/contact' },
     ],
@@ -61,7 +63,8 @@ export const footerGroups: NavGroup[] = [
     label: 'Solutions',
     items: [
       { label: 'For founders', href: '/founders' },
-      { label: 'Deal support', href: '/founders#deal-support' },
+      { label: 'Deal support', href: '/deal-support' },
+      { label: 'Free tools', href: '/tools' },
       { label: 'For investors', href: '/investors' },
       { label: 'Get matched', href: '/get-matched' },
     ],
@@ -72,6 +75,16 @@ export const footerGroups: NavGroup[] = [
       { label: 'About', href: '/about' },
       { label: 'Insights', href: '/insights' },
       { label: 'Contact', href: '/contact' },
+    ],
+  },
+  {
+    label: 'Resources',
+    items: [
+      { label: 'Founder guides', href: '/insights' },
+      { label: 'DPDPA compliance hub', href: 'https://dpdpa.businezexcellence.com/' },
+      { label: 'DPDP readiness scorecard', href: 'https://dpdpa.businezexcellence.com/scorecard' },
+      { label: 'Free DPDP Act course', href: 'https://dpdpa.businezexcellence.com/certificate-course' },
+      { label: 'DPDP document generator', href: 'https://dpdpa.businezexcellence.com/generator' },
     ],
   },
   {
@@ -108,10 +121,10 @@ export const journey = {
   eyebrow: 'Our Journey',
   titleParts: ['A clearer path from ', 'idea', ' to ', 'investment'],
   steps: [
-    { icon: 'bulb', title: 'Define', text: ['Share your vision and', 'build your founder profile.'] },
-    { icon: 'search', title: 'Discover', text: ['Let our AI find the most', 'relevant investors for you.'] },
-    { icon: 'people', title: 'Connect', text: ['Engage with aligned', 'investors securely.'] },
-    { icon: 'growth', title: 'Grow', text: ['Track progress and', 'unlock new opportunities.'] },
+    { icon: 'bulb', href: '/get-matched', title: 'Define', text: ['Share your vision and', 'build your founder profile.'] },
+    { icon: 'search', href: '/tools/investor-fit', title: 'Discover', text: ['Let our AI find the most', 'relevant investors for you.'] },
+    { icon: 'people', href: '/platform#how-it-works', title: 'Connect', text: ['Engage with aligned', 'investors securely.'] },
+    { icon: 'growth', href: '/tools', title: 'Grow', text: ['Track progress and', 'unlock new opportunities.'] },
   ],
 } as const;
 
@@ -194,39 +207,43 @@ export const dealSupport = {
   items: [
     {
       icon: 'handshake',
+      href: '/deal-support#transaction-support',
       title: 'Transaction support',
       text: 'From term sheet to money in the bank: closing checklists, board and shareholder approvals, share allotment, and the ROC and FEMA filings, coordinated end to end.',
     },
     {
       icon: 'chat',
+      href: '/deal-support#investor-discussions',
       title: 'Discussions with investors',
       text: 'We prepare you for every investor conversation, join the calls with you, keep a record of what was agreed and follow up so nothing slips.',
     },
     {
       icon: 'doc',
+      href: '/deal-support#sha-review',
       title: 'Shareholders’ agreement review',
       text: 'Clause-by-clause review of the term sheet, SHA and SSA: valuation, liquidation preference, anti-dilution, board seats, vesting, drag and tag. Explained in plain language before you sign.',
     },
     {
       icon: 'phone',
+      href: '/deal-support#calls-on-your-behalf',
       title: 'Calls on your behalf',
       text: 'With your written authority, we take diligence and coordination calls with investors, their lawyers and auditors, and report back to you after each one.',
     },
   ],
   note: 'Deal support is provided by Businezexcellence StartX LLP under a separate written engagement that sets out the scope and fees. It is legal and company secretarial support, not investment advice.',
   primary: { label: 'Talk to us about your round', href: '/contact?topic=Deal%20support' },
-  secondary: { label: 'Meet the team', href: '/about' },
+  secondary: { label: 'How deal support works', href: '/deal-support' },
 } as const;
 
 export const toolkit = {
   eyebrow: 'The founder toolkit',
   title: 'Everything the raise needs, *nothing* *it* *doesn’t.*',
-  text: 'Rolling out to early-access members first, starting with matching and warm introductions.',
+  text: 'Start with our free tools today. The full workspace versions roll out to early-access members first.',
   items: [
-    { icon: 'video', title: 'Virtual pitch room', text: 'Interactive slides, live Q&A and page-by-page engagement analytics after every session.', tone: 'dark' },
-    { icon: 'lock', title: 'Secure data room', text: 'Permissioned documents with watermarking, access logs and a real-time diligence checklist.', tone: 'light' },
-    { icon: 'drop', title: 'Burn-rate analyzer', text: 'Runway, unit economics and the exact month you need the round to close.', tone: 'teal' },
-    { icon: 'leaf', title: 'Impact & ESG tracker', text: 'Report the sustainability metrics investors increasingly ask for.', tone: 'dark' },
+    { icon: 'video', href: '/tools/pitch-deck-checklist', title: 'Virtual pitch room', text: 'Interactive slides, live Q&A and page-by-page engagement analytics after every session.', tone: 'dark' },
+    { icon: 'lock', href: '/tools/data-room-checklist', title: 'Secure data room', text: 'Permissioned documents with watermarking, access logs and a real-time diligence checklist.', tone: 'light' },
+    { icon: 'drop', href: '/tools/runway-calculator', title: 'Burn-rate analyzer', text: 'Runway, unit economics and the exact month you need the round to close.', tone: 'teal' },
+    { icon: 'leaf', href: '/tools/esg-tracker', title: 'Impact & ESG tracker', text: 'Report the sustainability metrics investors increasingly ask for.', tone: 'dark' },
   ],
 } as const;
 

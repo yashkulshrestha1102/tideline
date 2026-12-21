@@ -1,12 +1,13 @@
 'use client';
 
+import Link from 'next/link';
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { Icon } from '@/components/ui/Icons';
 import styles from './Timeline.module.css';
 
-export type TimelineStep = { icon: string; tag: string; title: string; text: string };
+export type TimelineStep = { icon: string; tag: string; title: string; text: string; href?: string };
 
 /** Zig-zag timeline; the centre line fills as you scroll and steps slide in from alternate sides. */
 export default function Timeline({ id, eyebrow, title, text, steps }: {
@@ -51,8 +52,11 @@ export default function Timeline({ id, eyebrow, title, text, steps }: {
                   transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <span className={styles.tag}>{s.tag}</span>
-                  <h3 className={styles.title}>{s.title}</h3>
+                  <h3 className={styles.title}>
+                    {s.href ? <Link href={s.href} className="stretch" data-cursor="Open">{s.title}</Link> : s.title}
+                  </h3>
                   <p className={styles.text}>{s.text}</p>
+                  {s.href && <span className="more-link">Learn more →</span>}
                 </motion.div>
               </div>
             );

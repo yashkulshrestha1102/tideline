@@ -193,3 +193,8 @@
     width: 50px;
   }
 }
+
+.step {
+  position: relative;
+  border-radius: 20px;
+}

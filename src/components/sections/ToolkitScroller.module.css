@@ -95,3 +95,17 @@
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 22px;
 }
+
+.more {
+  position: relative;
+  z-index: 1;
+}
+.allTools {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+.allTools :global(.btn) {
+  height: 54px;
+  padding: 0 28px;
+}

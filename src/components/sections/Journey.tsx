@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Fragment } from 'react';
 import { motion } from 'framer-motion';
 import { journey } from '@/lib/site';
@@ -92,7 +93,9 @@ export default function Journey() {
                 transition={{ duration: 1, delay: 0.2 + i * 0.18, ease }}
               >
                 <div className={styles.icon}>{icons[s.icon]}</div>
-                <h3 className={styles.stepTitle}>{s.title}</h3>
+                <h3 className={styles.stepTitle}>
+                  <Link href={s.href} className="stretch" data-cursor="Open">{s.title}</Link>
+                </h3>
                 <p className={styles.stepText}>
                   {s.text[0]}
                   <br />

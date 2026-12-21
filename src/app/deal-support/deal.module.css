@@ -1,0 +1,98 @@
+.section {
+  padding: 40px var(--gutter) 80px;
+  background: var(--bg);
+}
+.inner {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+.service {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 30px;
+  padding: 46px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+}
+.side {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  align-content: start;
+}
+.num {
+  font: italic 400 44px var(--f-display);
+  color: color-mix(in srgb, var(--ink-2) 30%, transparent);
+}
+.icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--teal) 20%, transparent);
+  color: var(--mint);
+}
+.service h2 {
+  margin: 0;
+  font: 400 clamp(30px, 3.4vw, 44px) / 1.1 var(--f-display);
+  color: var(--ink);
+}
+.lead {
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.service h3 {
+  margin: 26px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.service ul {
+  margin: 12px 0 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+.service li {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.service li::marker {
+  color: var(--mint);
+}
+.links {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.links :global(.btn) {
+  height: 50px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+.note {
+  margin: 34px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--subtle);
+}
+.note a {
+  color: var(--mint);
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .service {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .side {
+    grid-auto-flow: column;
+    align-items: center;
+  }
+}

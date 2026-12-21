@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { toolkit } from '@/lib/site';
 import { SplitReveal } from '@/components/ui/TextEffects';
@@ -44,14 +45,20 @@ export default function ToolkitScroller() {
             <span className={styles.icon}>
               <Icon name={it.icon} size={30} stroke={1.5} />
             </span>
-            <h3 className={styles.cardTitle}>{it.title}</h3>
+            <h3 className={styles.cardTitle}>
+              <Link href={it.href} className="stretch" data-cursor="Open">{it.title}</Link>
+            </h3>
             <p className={styles.cardText}>{it.text}</p>
+            <span className={`more-link ${styles.more}`}>Open the free tool →</span>
             <svg className={styles.wave} viewBox="0 0 300 80" fill="none" aria-hidden="true">
               <path d="M0 60 C 60 20, 120 80, 180 40 S 270 10, 300 30" stroke="currentColor" strokeWidth="1.2" />
               <path d="M0 70 C 60 30, 120 90, 180 50 S 270 20, 300 40" stroke="currentColor" strokeWidth="1" opacity=".5" />
             </svg>
           </motion.article>
         ))}
+      </div>
+      <div className={styles.allTools}>
+        <Link href="/tools" className="btn btn-primary">See all 8 free tools</Link>
       </div>
     </section>
   );

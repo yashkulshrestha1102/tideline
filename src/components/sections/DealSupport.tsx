@@ -36,8 +36,11 @@ export default function DealSupport() {
                   </span>
                   <span className={styles.num}>0{i + 1}</span>
                 </div>
-                <h3 className={styles.title}>{it.title}</h3>
+                <h3 className={styles.title}>
+                  <Link href={it.href} className="stretch" data-cursor="Open">{it.title}</Link>
+                </h3>
                 <p className={styles.text}>{it.text}</p>
+                <span className={`more-link ${styles.more}`}>How it works →</span>
               </SpotlightCard>
             </li>
           ))}

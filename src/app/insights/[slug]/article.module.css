@@ -135,3 +135,76 @@
   font-size: 13px;
   color: var(--subtle);
 }
+.links {
+  margin: 30px 0 0;
+  padding: 22px 26px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.links b,
+.toolsBox b,
+.dealBox b {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.links ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  gap: 8px;
+}
+.links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.links small {
+  color: var(--subtle);
+  font-size: 14px;
+}
+.toolsBox {
+  margin: 40px 0 0;
+}
+.toolsRow {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.toolChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--teal) 45%, transparent);
+  color: var(--ink-2);
+  font-size: 15px;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+.toolChip:hover {
+  background: color-mix(in srgb, var(--teal) 15%, transparent);
+}
+.toolChip svg {
+  color: var(--mint);
+}
+.dealBox {
+  margin: 30px 0 0;
+  padding: 26px 28px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--teal) 22%, var(--surface)), var(--surface));
+  border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent);
+}
+.dealBox p {
+  margin: 10px 0 18px;
+  font-size: 16px;
+  color: var(--ink-2);
+}
+.dealBox :global(.btn) {
+  height: 48px;
+  padding: 0 22px;
+}

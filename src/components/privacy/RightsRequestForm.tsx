@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Icon } from '@/components/ui/Icons';
 import { grievanceOfficer as g, rights, type RightId } from '@/lib/privacy';
@@ -26,6 +26,16 @@ export default function RightsRequestForm() {
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((x) => ({ ...x, [k]: e.target.value }));
+
+  // Cards above the form pre-select a request type.
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      setType((e as CustomEvent<RightId>).detail);
+      setSent(null);
+    };
+    window.addEventListener('rd-pick-right', onPick);
+    return () => window.removeEventListener('rd-pick-right', onPick);
+  }, []);
 
   const right = rights.find((r) => r.id === type)!;
 

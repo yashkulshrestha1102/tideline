@@ -114,3 +114,7 @@
     right: auto;
   }
 }
+
+.card {
+  position: relative;
+}

@@ -92,7 +92,7 @@
 .cols {
   flex: 2 1 560px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 30px;
 }
 .cols ul {
@@ -251,4 +251,9 @@
   margin: 10px 0 0;
   font-size: 13px;
   color: #ff8f7d;
+}
+@media (min-width: 761px) and (max-width: 1240px) {
+  .cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

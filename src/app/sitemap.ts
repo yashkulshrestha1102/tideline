@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { siteUrl } from '@/lib/siteUrl';
 import { articles } from '@/lib/articles';
+import { tools } from '@/lib/tools';
 
 const routes: { path: string; priority: number; changeFrequency: 'weekly' | 'monthly' | 'yearly' }[] = [
   { path: '', priority: 1, changeFrequency: 'weekly' },
@@ -8,6 +9,8 @@ const routes: { path: string; priority: number; changeFrequency: 'weekly' | 'mon
   { path: '/founders', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/investors', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/get-matched', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/deal-support', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/tools', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/insights', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/about', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.6, changeFrequency: 'yearly' },
@@ -31,5 +34,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'yearly',
     priority: 0.6,
   }));
-  return [...pages, ...posts];
+  const toolPages: MetadataRoute.Sitemap = tools.map((t) => ({
+    url: `${siteUrl}/tools/${t.slug}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+  return [...pages, ...toolPages, ...posts];
 }
