@@ -43,7 +43,7 @@
   margin: 0;
   font-family: var(--f-display);
   font-size: clamp(30px, 3.2vw, 42px);
-  font-weight: 650;
+  font-weight: 400;
   color: var(--ink);
 }
 .role {

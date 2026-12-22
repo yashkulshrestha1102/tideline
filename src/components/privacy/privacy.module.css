@@ -101,7 +101,7 @@
 }
 .officer h3 {
   margin: 0;
-  font: 650 28px var(--f-display);
+  font: 400 28px var(--f-display);
   color: var(--ink);
 }
 .officerRole {

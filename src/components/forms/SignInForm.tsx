@@ -1,6 +1,6 @@
 'use client';
 
-import OrbitField from '@/components/effects/OrbitField';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, Icon } from '@/components/ui/Icons';
@@ -23,13 +23,13 @@ export default function SignInForm() {
         transition={{ duration: 1.2, delay: 0.4, ease }}
       >
         <div className={styles.artImg} aria-hidden="true">
-          <OrbitField variant="founders" />
+          <Image src="/images/hero-ribbons-dark.webp" alt="" fill priority sizes="50vw" style={{ objectFit: 'cover' }} />
         </div>
         <div className={styles.artCopy}>
           <p className={styles.artQuote}>
-            Your shortlist, introductions and data room
+            Capital finds its <em>direction.</em>
           </p>
-          <p className={styles.artSub}>Member sign-in opens to early-access founders and investors first.</p>
+          <p className={styles.artSub}>Your matches, intros and data room, in one place. Opening to early-access members first.</p>
         </div>
       </motion.aside>
 

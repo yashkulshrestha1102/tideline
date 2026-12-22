@@ -125,7 +125,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
             <aside className={s.dealBox}>
               <b>Raising now? Let us handle the deal work.</b>
               <p>
-                Transaction support, investor discussions, term sheet and SHA review, and calls on your behalf, from the corporate law team at
+                Transaction support, investor discussions, term sheet and SHA review, and calls on your behalf — from the corporate law team at
                 Businezexcellence StartX LLP.
               </p>
               <Link href="/deal-support" className="btn btn-primary">See deal support</Link>

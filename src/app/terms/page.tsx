@@ -31,7 +31,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       crumb="Terms of use"
-      title="Terms of use"
+      title="Terms of *use.*"
       updated={NOTICE_EFFECTIVE}
       intro="The rules for using Raisedesk. Please read them carefully."
       sections={sections}

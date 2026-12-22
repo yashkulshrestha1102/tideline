@@ -3,6 +3,7 @@
   overflow: hidden;
   color: var(--odm-2);
   background:
+    radial-gradient(ellipse 50% 60% at 15% 0%, rgba(14, 107, 98, 0.45), rgba(14, 107, 98, 0) 70%),
     linear-gradient(180deg, var(--deep-3) 0%, var(--deep-4) 100%);
   padding: 90px var(--gutter) 32px;
 }
@@ -29,7 +30,7 @@
 .wordmark {
   font-family: var(--f-elegant);
   font-size: 26px;
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: 0.34em;
 }
 .tagline {
@@ -134,33 +135,31 @@
   transform: scaleX(1);
 }
 
-.office {
-  margin-top: 64px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(169, 201, 190, 0.18);
+.giant {
+  margin-top: 70px;
   display: flex;
-  gap: 18px;
-  align-items: baseline;
-  flex-wrap: wrap;
-  font-size: 14px;
-  color: var(--odm);
+  justify-content: space-between;
+  font-family: var(--f-elegant);
+  font-weight: 500;
+  font-size: clamp(60px, 15.5vw, 250px);
+  line-height: 0.85;
+  color: transparent;
+  background: linear-gradient(180deg, rgba(158, 230, 210, 0.55), rgba(158, 230, 210, 0.04));
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
 }
-.office address {
-  font-style: normal;
-  line-height: 1.6;
+.giantMask {
+  display: inline-block;
+  overflow: hidden;
 }
-.office a {
-  color: var(--on-deep);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--mint) 50%, transparent);
-  text-underline-offset: 3px;
-}
-.officeTag {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--mint);
+.giantLetter {
+  display: inline-block;
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(180deg, rgba(158, 230, 210, 0.6), rgba(158, 230, 210, 0.05));
 }
 
 .bottom {

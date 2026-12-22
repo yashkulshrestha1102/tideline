@@ -25,7 +25,7 @@ export default function AboutPage() {
       <FeatureGrid
         id="ecosystem"
         eyebrow="Also from Businezexcellence"
-        title="More ways we help founders"
+        title="More ways we *help* *founders.*"
         text="Raisedesk is one part of Businezexcellence StartX LLP. Our team also runs Legal Galaxy, India’s free DPDP Act compliance hub."
         items={[
           { icon: 'handshake', title: 'Deal support', text: 'Transactions, investor discussions, SHA review and calls on your behalf.', href: '/deal-support' },

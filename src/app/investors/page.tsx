@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function InvestorsPage() {
   return (
     <main>
-      <PageHero {...p.hero} orbit="investors" />
+      <PageHero {...p.hero} flip />
       <FeatureRows rows={p.rows} />
       <FeatureGrid {...p.benefits} dark />
       <Statement />

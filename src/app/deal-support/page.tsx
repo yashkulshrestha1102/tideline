@@ -10,7 +10,7 @@ import s from './deal.module.css';
 export const metadata: Metadata = {
   title: 'Deal support for founders',
   description:
-    'Transaction support, investor discussions, term sheet and shareholders’ agreement review, and investor calls on your behalf, by the corporate law and CS team at Businezexcellence StartX LLP.',
+    'Transaction support, investor discussions, term sheet and shareholders’ agreement review, and investor calls on your behalf — by the corporate law and CS team at Businezexcellence StartX LLP.',
   alternates: { canonical: '/deal-support' },
 };
 
@@ -94,11 +94,10 @@ export default function DealSupportPage() {
   return (
     <main>
       <PageHero
-        orbit="founders"
         crumb="Deal support"
         eyebrow="Businezexcellence makes founders’ life easy"
-        title="Transaction, SHA and investor support for your round"
-        text="Transaction support, investor discussions, term sheet and SHA review, and investor calls on your behalf, from the corporate law and company secretarial team behind Raisedesk."
+        title="We handle the *deal work.*"
+        text="Transaction support, investor discussions, term sheet and SHA review, and investor calls on your behalf — from the corporate law and company secretarial team behind Raisedesk."
         primary={{ label: 'Book a free first call', href: '/contact?topic=Deal%20support' }}
         secondary={{ label: 'Meet the team', href: '/about' }}
       />
@@ -132,8 +131,8 @@ export default function DealSupportPage() {
         </div>
       </section>
 
-      <Timeline id="process" eyebrow="How it works" title="How deal support works" text="Clear scope, written updates, and you decide every term." steps={steps} />
-      <Faq items={faqs} title="Deal support questions" />
+      <Timeline id="process" eyebrow="How it works" title="Four steps to a *clean* *close.*" text="Clear scope, written updates, and you decide every term." steps={steps} />
+      <Faq items={faqs} title="Deal support *questions.*" />
       <CtaBand />
     </main>
   );

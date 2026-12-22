@@ -4,12 +4,11 @@
  */
 
 export const CONSENT_KEY = 'rd-consent';
-export const CONSENT_VERSION = '2'; // v2: fonts are self-hosted, nothing optional is loaded
+export const CONSENT_VERSION = '1';
 export const CONSENT_EVENT = 'rd-consent-change';
 export const OPEN_CONSENT_EVENT = 'rd-open-consent';
 
-/** Optional features the visitor can switch on. None today: add a key here before adding any optional tracker. */
-export type Choices = Record<string, boolean>;
+export type Choices = { fonts: boolean };
 
 export type StoredConsent = {
   id: string; // random receipt id the visitor can quote to us
@@ -18,6 +17,13 @@ export type StoredConsent = {
   at: string; // ISO time
   lang: string;
 };
+
+export const FONTS_URL =
+  'https://fonts.googleapis.com/css2' +
+  '?family=DM+Serif+Display:ital@0;1' +
+  '&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500' +
+  '&family=DM+Sans:wght@400;500;600;700' +
+  '&display=swap';
 
 export function readConsent(): StoredConsent | null {
   try {
@@ -47,3 +53,30 @@ export function saveConsent(choices: Choices, lang: string): StoredConsent {
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: record }));
   return record;
 }
+
+/** Load or remove the Google Fonts stylesheet to match the visitor's choice. */
+export function applyFonts(allowed: boolean) {
+  const id = 'rd-google-fonts';
+  const existing = document.getElementById(id);
+  if (allowed && !existing) {
+    const pre = document.createElement('link');
+    pre.rel = 'preconnect';
+    pre.href = 'https://fonts.gstatic.com';
+    pre.crossOrigin = 'anonymous';
+    pre.id = `${id}-pre`;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = FONTS_URL;
+    link.id = id;
+    document.head.append(pre, link);
+  } else if (!allowed && existing) {
+    existing.remove();
+    document.getElementById(`${id}-pre`)?.remove();
+  }
+}
+
+/**
+ * Runs in <head> before the page paints, so returning visitors who said yes
+ * get the brand fonts without a flash. Does nothing without a stored "yes".
+ */
+export const consentBootScript = `(function(){try{var c=JSON.parse(localStorage.getItem('${CONSENT_KEY}')||'null');if(c&&c.version==='${CONSENT_VERSION}'&&c.choices&&c.choices.fonts){var p=document.createElement('link');p.rel='preconnect';p.href='https://fonts.gstatic.com';p.crossOrigin='anonymous';p.id='rd-google-fonts-pre';var l=document.createElement('link');l.rel='stylesheet';l.href='${FONTS_URL}';l.id='rd-google-fonts';document.head.appendChild(p);document.head.appendChild(l);}}catch(e){}})();`;

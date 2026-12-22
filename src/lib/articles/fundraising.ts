@@ -11,7 +11,7 @@ export const investorList: Article = {
   featured: true,
   body: [
     { type: 'p', text: 'Most founders start their raise with a spreadsheet of every investor they have heard of. It feels productive, and it is the main reason seed rounds drag on for months. A long list spreads your time thin, burns warm connections on poor fits and teaches you very little about what the market thinks of your company. A good list is short, ranked and built on evidence.' },
-    { type: 'h2', text: '1. Start with fit' },
+    { type: 'h2', text: '1. Start from fit, not fame' },
     { type: 'p', text: 'The best-known funds are rarely the best first conversations. An investor is a real prospect only when four things line up at the same time:' },
     { type: 'ul', items: [
       'Stage: they write cheques at your stage today, not at the stage they backed five years ago.',

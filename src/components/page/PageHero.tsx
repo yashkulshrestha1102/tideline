@@ -1,33 +1,32 @@
 'use client';
 
 import { useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { SplitReveal } from '@/components/ui/TextEffects';
 import { ArrowRight } from '@/components/ui/Icons';
-import OrbitField, { type OrbitVariant } from '@/components/effects/OrbitField';
 import styles from './PageHero.module.css';
 
 type Cta = { label: string; href: string };
 type Props = {
   crumb: string;
   eyebrow: string;
-  title: string;
+  title: string; // *word* = italic accent
   text: string;
   primary?: Cta;
   secondary?: Cta;
   flip?: boolean;
   compact?: boolean;
-  orbit?: OrbitVariant;
 };
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-export default function PageHero({ crumb, eyebrow, title, text, primary, secondary, flip, compact, orbit = 'quiet' }: Props) {
+export default function PageHero({ crumb, eyebrow, title, text, primary, secondary, flip, compact }: Props) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const artY = useTransform(scrollYProgress, [0, 1], [0, 140]);
-  const artX = useTransform(scrollYProgress, [0, 1], ['0%', flip ? '-4%' : '4%']);
+  const artX = useTransform(scrollYProgress, [0, 1], ['0%', flip ? '-8%' : '8%']);
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -50]);
 
   return (
@@ -40,8 +39,8 @@ export default function PageHero({ crumb, eyebrow, title, text, primary, seconda
         transition={{ duration: 1.8, ease }}
         aria-hidden="true"
       >
-        <div className={`${styles.float} ${orbit === 'quiet' ? styles.quiet : ''}`}>
-          <OrbitField variant={orbit} />
+        <div className={`${styles.float} ${flip ? styles.flip : ''}`}>
+          <Image src="/images/hero-ribbons-dark.webp" alt="" fill priority sizes="60vw" style={{ objectFit: 'cover' }} />
         </div>
       </motion.div>
 

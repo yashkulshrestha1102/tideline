@@ -35,7 +35,7 @@
 }
 .service h2 {
   margin: 0;
-  font: 650 clamp(30px, 3.4vw, 44px) / 1.1 var(--f-display);
+  font: 400 clamp(30px, 3.4vw, 44px) / 1.1 var(--f-display);
   color: var(--ink);
 }
 .lead {

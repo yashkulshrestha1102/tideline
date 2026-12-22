@@ -4,8 +4,8 @@
  * so a change (new grievance officer, new purpose, new processor) is made once.
  */
 
-export const NOTICE_VERSION = '1.1';
-export const NOTICE_EFFECTIVE = '22 December 2026';
+export const NOTICE_VERSION = '1.0';
+export const NOTICE_EFFECTIVE = '21 December 2026';
 
 export const fiduciary = {
   name: 'Businezexcellence StartX LLP',
@@ -126,6 +126,7 @@ export const purposes: Purpose[] = [
 export const processors = [
   { name: 'Vercel Inc.', role: 'Website hosting and server logs', location: 'Global (incl. USA)' },
   { name: 'Google LLC (Google Workspace)', role: 'Our business email: receives the forms you submit on this site (contact, early access, newsletter, data requests) and the emails you send us, and sends our replies and confirmations', location: 'Global (incl. USA)' },
+  { name: 'Google LLC (Google Fonts)', role: 'Delivers the typefaces used on this site, only if you allow it in Privacy choices; receives your IP address and browser details', location: 'Global (incl. USA)' },
 ] as const;
 
 export const rights = [

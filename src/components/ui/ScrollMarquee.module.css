@@ -31,7 +31,7 @@
   font-family: var(--f-display);
   font-size: clamp(46px, 7.6vw, 124px);
   line-height: 1.08;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   padding: 0 0.35em;
   transition: color 0.4s, -webkit-text-stroke-color 0.4s;

@@ -6,7 +6,8 @@
   position: absolute;
   inset: -8%;
   border-radius: 50%;
-  display: none;
+  background: radial-gradient(circle, rgba(124, 203, 168, 0.38), rgba(124, 203, 168, 0) 65%);
+  filter: blur(8px);
 }
 .window {
   position: relative;
@@ -212,7 +213,7 @@
   color: var(--subtle);
 }
 .kpi b {
-  font-family: var(--f-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+  font-family: var(--f-elegant);
   font-size: 24px;
   font-weight: 600;
   color: var(--ink-2);
@@ -270,7 +271,7 @@
   place-items: center;
   color: var(--on-deep);
   background: radial-gradient(circle at 35% 28%, #0e7a6e, #033f3b);
-
+  box-shadow: 0 0 40px rgba(43, 165, 140, 0.45);
 }
 .orbit {
   position: absolute;

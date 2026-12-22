@@ -20,7 +20,7 @@ export default function TeamGrid({ team }: { team: readonly TeamMember[] }) {
   return (
     <section data-section="team" className={`section-pad ${styles.section}`}>
       <div className="inner">
-        <SectionHeading eyebrow="The team" title="The people who review your profile" align="center" />
+        <SectionHeading eyebrow="The team" title="People behind the *desk.*" align="center" />
         <div className={styles.list}>
           {team.map((m, i) => (
             <motion.article

@@ -4,6 +4,7 @@
 }
 .dark {
   background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(14, 107, 98, 0.5), rgba(14, 107, 98, 0) 70%),
     linear-gradient(180deg, var(--deep-2) 0%, var(--deep-3) 100%);
 }
 .grid {
@@ -24,7 +25,7 @@
 .title {
   margin: 24px 0 0;
   font-family: var(--f-display);
-  font-weight: 650;
+  font-weight: 400;
   font-size: 27px;
   line-height: 1.12;
 }

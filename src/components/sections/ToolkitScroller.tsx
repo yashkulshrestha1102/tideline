@@ -50,6 +50,10 @@ export default function ToolkitScroller() {
             </h3>
             <p className={styles.cardText}>{it.text}</p>
             <span className={`more-link ${styles.more}`}>Open the free tool →</span>
+            <svg className={styles.wave} viewBox="0 0 300 80" fill="none" aria-hidden="true">
+              <path d="M0 60 C 60 20, 120 80, 180 40 S 270 10, 300 30" stroke="currentColor" strokeWidth="1.2" />
+              <path d="M0 70 C 60 30, 120 90, 180 50 S 270 20, 300 40" stroke="currentColor" strokeWidth="1" opacity=".5" />
+            </svg>
           </motion.article>
         ))}
       </div>

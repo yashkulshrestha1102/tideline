@@ -6,7 +6,17 @@
   background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 100%);
 }
 .bgRibbon {
-  display: none;
+  position: absolute;
+  right: -12%;
+  top: 0;
+  width: 70%;
+  aspect-ratio: 886 / 560;
+  background: url('/images/hero-ribbons-dark.webp') center / cover no-repeat;
+  opacity: 0.35;
+  -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 60% 40%, #000 30%, transparent 70%);
+  animation: tl-float 14s ease-in-out infinite;
+  pointer-events: none;
 }
 .shell {
   position: relative;
@@ -22,7 +32,7 @@
 .title {
   margin: 18px 0 0;
   font-family: var(--f-display);
-  font-weight: 650;
+  font-weight: 400;
   font-size: clamp(44px, 5.4vw, 84px);
   line-height: 1;
   color: var(--ink);
@@ -202,12 +212,13 @@
   display: grid;
   place-items: center;
   color: var(--on-deep);
-  background: var(--tint);
+  background: radial-gradient(circle at 35% 28%, #0e7a6e, #033f3b);
+  box-shadow: 0 0 40px rgba(43, 165, 140, 0.5);
 }
 .doneTitle {
   margin: 30px 0 0;
   font-family: var(--f-display);
-  font-weight: 650;
+  font-weight: 400;
   font-size: clamp(34px, 3.6vw, 50px);
   color: var(--ink);
 }
