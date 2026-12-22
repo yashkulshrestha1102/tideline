@@ -2,7 +2,7 @@
 
 import { Checklist, type CheckGroup } from './shared';
 
-const DPDPA = 'https://dpdpa.businezexcellence.com';
+import { DPDPA_SITE as DPDPA, dpdp } from '@/lib/dpdpa';
 
 const pitch: CheckGroup[] = [
   {
@@ -87,6 +87,26 @@ const dataRoom: CheckGroup[] = [
           </>
         ),
       },
+      {
+        id: 'ropa',
+        title: 'Record of processing activities (ROPA)',
+        text: (
+          <>
+            A list of what personal data you collect, why, where it is stored and who you share it with. See{' '}
+            <a href={dpdp.ropa} target="_blank" rel="noopener">how to build a ROPA under the DPDP Act</a>.
+          </>
+        ),
+      },
+      {
+        id: 'dpa',
+        title: 'Data processing agreements with vendors',
+        text: (
+          <>
+            Signed agreements with cloud, CRM, payments and analytics vendors that handle user data. Read our guide to{' '}
+            <a href={dpdp.dpa} target="_blank" rel="noopener">data processing agreements under the DPDP Act</a>.
+          </>
+        ),
+      },
     ],
   },
 ];
@@ -123,7 +143,8 @@ const esg: CheckGroup[] = [
         title: 'We comply with India’s DPDP Act for customer and employee data',
         text: (
           <>
-            Learn what applies on the <a href={DPDPA} target="_blank" rel="noopener">DPDPA compliance hub</a>.
+            Learn what applies on the <a href={DPDPA} target="_blank" rel="noopener">DPDPA compliance hub</a>, including the rules for{' '}
+            <a href={dpdp.employeeData} target="_blank" rel="noopener">employee data under the DPDP Act</a>.
           </>
         ),
       },

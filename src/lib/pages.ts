@@ -217,6 +217,7 @@ export const aboutPage = {
       credentials: 'Company Secretary (ICSI) · LLB, University of Delhi · M.Com',
       bio: 'Corporate lawyer and Company Secretary with over a decade of experience in company law, data protection and regulatory compliance. Before founding Businezexcellence StartX LLP in 2021 she was Senior Manager – Legal and Company Secretary at VWO, and Legal Counsel and Company Secretary (India) at Thales Digital Identity and Security. She mentors early-stage founders with the Stanford Seed Spark programme and the WEneurs Forum.',
       linkedin: 'https://www.linkedin.com/in/shilpikulshrestha/',
+      articles: { label: 'Her DPDP Act articles', href: 'https://dpdpa.businezexcellence.com/authors/shilpi-kulshrestha' },
     },
   ],
 };

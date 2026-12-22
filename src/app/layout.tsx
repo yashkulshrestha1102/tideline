@@ -63,7 +63,12 @@ const orgJsonLd = {
         postalCode: '201307',
         addressCountry: 'IN',
       },
-      founder: { '@type': 'Person', name: 'Shilpi Kulshrestha', sameAs: 'https://www.linkedin.com/in/shilpikulshrestha/' },
+      founder: {
+        '@type': 'Person',
+        name: 'Shilpi Kulshrestha',
+        jobTitle: 'Company Secretary',
+        sameAs: ['https://www.linkedin.com/in/shilpikulshrestha/', 'https://dpdpa.businezexcellence.com/authors/shilpi-kulshrestha'],
+      },
     },
     { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: siteUrl, name: 'Raisedesk', publisher: { '@id': `${siteUrl}/#organization` } },
   ],

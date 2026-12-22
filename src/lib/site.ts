@@ -82,9 +82,12 @@ export const footerGroups: NavGroup[] = [
     items: [
       { label: 'Founder guides', href: '/insights' },
       { label: 'DPDPA compliance hub', href: 'https://dpdpa.businezexcellence.com/' },
+      { label: 'DPDP Act explained', href: 'https://dpdpa.businezexcellence.com/provisions' },
+      { label: 'DPDP Rules, 2025', href: 'https://dpdpa.businezexcellence.com/dpdp-rules' },
+      { label: 'DPDP for startups', href: 'https://dpdpa.businezexcellence.com/insight/dpdp-compliance-startups-smes' },
       { label: 'DPDP readiness scorecard', href: 'https://dpdpa.businezexcellence.com/scorecard' },
-      { label: 'Free DPDP Act course', href: 'https://dpdpa.businezexcellence.com/certificate-course' },
       { label: 'DPDP document generator', href: 'https://dpdpa.businezexcellence.com/generator' },
+      { label: 'Free DPDP Act course', href: 'https://dpdpa.businezexcellence.com/certificate-course' },
     ],
   },
   {

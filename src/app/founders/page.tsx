@@ -5,6 +5,7 @@ import FeatureGrid from '@/components/page/FeatureGrid';
 import DealSupport from '@/components/sections/DealSupport';
 import Faq from '@/components/sections/Faq';
 import CtaBand from '@/components/sections/CtaBand';
+import DpdpResources from '@/components/page/DpdpResources';
 import { foundersPage as p } from '@/lib/pages';
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function FoundersPage() {
       <FeatureRows rows={p.rows} />
       <DealSupport />
       <FeatureGrid id="founder-tools" {...p.toolkit} />
+      <DpdpResources set="founders" />
       <Faq items={p.faq} title="Founder *questions.*" />
       <CtaBand />
     </main>

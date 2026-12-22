@@ -12,6 +12,7 @@ export type TeamMember = {
   credentials?: string;
   bio?: string;
   linkedin?: string;
+  articles?: { label: string; href: string };
 };
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -46,6 +47,11 @@ export default function TeamGrid({ team }: { team: readonly TeamMember[] }) {
                 {m.linkedin && (
                   <a className={styles.link} href={m.linkedin} target="_blank" rel="noreferrer">
                     LinkedIn profile ↗
+                  </a>
+                )}
+                {m.articles && (
+                  <a className={styles.link} href={m.articles.href} target="_blank" rel="noopener" style={{ marginLeft: 18 }}>
+                    {m.articles.label} ↗
                   </a>
                 )}
               </div>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/page/PageHero';
 import CtaBand from '@/components/sections/CtaBand';
+import DpdpResources from '@/components/page/DpdpResources';
 import { Icon } from '@/components/ui/Icons';
 import { tools } from '@/lib/tools';
 import s from '@/components/tools/tools.module.css';
@@ -37,6 +38,7 @@ export default function ToolsPage() {
           </div>
         </div>
       </section>
+      <DpdpResources set="tools" />
       <CtaBand />
     </main>
   );

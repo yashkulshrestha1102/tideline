@@ -4,6 +4,7 @@ import PageHero from '@/components/page/PageHero';
 import Timeline from '@/components/page/Timeline';
 import Faq from '@/components/sections/Faq';
 import CtaBand from '@/components/sections/CtaBand';
+import DpdpResources from '@/components/page/DpdpResources';
 import { Icon } from '@/components/ui/Icons';
 import s from './deal.module.css';
 
@@ -132,6 +133,7 @@ export default function DealSupportPage() {
       </section>
 
       <Timeline id="process" eyebrow="How it works" title="Four steps to a *clean* *close.*" text="Clear scope, written updates, and you decide every term." steps={steps} />
+      <DpdpResources set="deals" />
       <Faq items={faqs} title="Deal support *questions.*" />
       <CtaBand />
     </main>

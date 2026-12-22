@@ -1,3 +1,4 @@
+import { dpdp, dpdpRule, dpdpSection } from '@/lib/dpdpa';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalPage, { type LegalSection } from '@/components/page/LegalPage';
@@ -134,12 +135,15 @@ const sections: LegalSection[] = [
     body: 'Our sister site, the Legal Galaxy DPDPA compliance hub by Businezexcellence StartX LLP, explains the law in plain language:',
     content: (
       <ul>
-        <li><a href="https://dpdpa.businezexcellence.com/dpdpa-act">The DPDP Act, 2023 explained</a></li>
-        <li><a href="https://dpdpa.businezexcellence.com/dpdp-rules">DPDP Rules, 2025 and their timelines</a></li>
-        <li><a href="https://dpdpa.businezexcellence.com/rights">Your rights as a Data Principal</a></li>
-        <li><a href="https://dpdpa.businezexcellence.com/obligations">Obligations of Data Fiduciaries</a></li>
-        <li><a href="https://dpdpa.businezexcellence.com/penalties">Penalties under the DPDP Act</a></li>
-        <li><a href="https://dpdpa.businezexcellence.com/glossary">DPDP glossary of key terms</a></li>
+        <li><a href={dpdp.provisions}>Key provisions of the DPDP Act, 2023</a>, chapter by chapter</li>
+        <li><a href={dpdpSection(5)}>Section 5: what a privacy notice must tell you</a></li>
+        <li><a href={dpdpSection(6)}>Section 6: when consent is valid and how to withdraw it</a></li>
+        <li><a href={dpdpSection(8)}>Section 8: general obligations of a Data Fiduciary</a> (security, accuracy, erasure)</li>
+        <li><a href={dpdp.rights}>Your rights as a Data Principal</a> under <a href={dpdpSection(11)}>Section 11</a>, <a href={dpdpSection(12)}>12</a>, <a href={dpdpSection(13)}>13</a> and <a href={dpdpSection(14)}>14</a></li>
+        <li><a href={dpdp.rules}>DPDP Rules, 2025 and their timelines</a>, including <a href={dpdpRule(3)}>Rule 3 on notices</a></li>
+        <li><a href={dpdp.cookieConsent}>Cookies and website consent under the DPDP Act</a></li>
+        <li><a href={dpdp.board}>The Data Protection Board of India</a> and <a href={dpdp.grievance}>how grievance redressal works</a></li>
+        <li><a href={dpdp.penalties}>Penalties under the DPDP Act</a> and the <a href={dpdp.glossary}>DPDP glossary of key terms</a></li>
       </ul>
     ),
   },

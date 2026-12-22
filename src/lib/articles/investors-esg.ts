@@ -1,4 +1,5 @@
 import type { Article } from './types';
+import { dpdp } from '@/lib/dpdpa';
 
 export const firstMeeting: Article = {
   slug: 'what-investors-look-for-first-meeting',
@@ -69,6 +70,11 @@ export const impactMetrics: Article = {
       'Statutory filings and compliance up to date.',
       'A written policy on data protection, including how you meet India’s DPDP Act for customer data.',
       'Clear processes for related-party transactions and conflicts of interest.',
+    ] },
+    { type: 'links', title: 'Data protection is part of the G in ESG', items: [
+      { label: 'DPDP compliance for startups and SMEs', href: dpdp.startups, note: 'The governance basics for user data' },
+      { label: 'Employee data under the DPDP Act', href: dpdp.employeeData, note: 'The S and the G together' },
+      { label: 'AI and data protection', href: dpdp.aiData, note: 'If your product uses personal data to train models' },
     ] },
     { type: 'tip', title: 'Keep it honest', text: 'Report the method behind every number and avoid claims you cannot support. Overstated environmental or social claims can damage trust with investors and customers, and may breach advertising rules.' },
     { type: 'h2', text: 'Make it a habit' },

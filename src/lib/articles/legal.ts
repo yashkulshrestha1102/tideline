@@ -36,6 +36,10 @@ export const termSheet: Article = {
       'Which clauses are binding today, and for how long am I exclusive?',
     ] },
     { type: 'tip', title: 'Have it reviewed', text: 'Our deal support team reviews term sheets and shareholders’ agreements clause by clause and explains them in plain language before you sign.' },
+    { type: 'links', title: 'Warranties on data protection', items: [
+      { label: 'What a DPDP warranty covers: obligations of Data Fiduciaries', href: `${D}/obligations`, note: 'Investors increasingly ask for this in the SSA' },
+      { label: 'DPDP compliance for startups and SMEs', href: `${D}/insight/dpdp-compliance-startups-smes`, note: 'Fix gaps before the term sheet' },
+    ] },
     { type: 'p', text: 'This article is general information, not legal or investment advice. Every round is different; take professional advice on your specific term sheet.' },
   ],
 };
@@ -73,6 +77,11 @@ export const shaClauses: Article = {
       'Make sure existing investors’ rights from earlier rounds are dealt with consistently.',
     ] },
     { type: 'tip', title: 'Get a clause-by-clause review', text: 'Raisedesk deal support reviews your SHA and SSA, marks up the draft and explains every risk in plain language before you sign.' },
+    { type: 'links', title: 'Data protection clauses in the SHA', items: [
+      { label: 'Director liability under the DPDP Act', href: `${D}/insight/dpdp-act-director-liability`, note: 'Relevant to investor nominee directors' },
+      { label: 'Data processing agreements under the DPDP Act', href: `${D}/insight/data-processing-agreement-dpdp`, note: 'Often listed as a condition precedent' },
+      { label: 'Penalties under the DPDP Act', href: `${D}/penalties`, note: 'Why investors ask for a DPDP warranty' },
+    ] },
     { type: 'p', text: 'This article is general information, not legal advice. Company law, FEMA and stamp duty rules affect every SHA; take advice on your specific documents.' },
   ],
 };
@@ -89,7 +98,7 @@ export const dpdpForFundraising: Article = {
   body: [
     { type: 'p', text: 'Not long ago, data protection was a single line in a due diligence questionnaire. That has changed. India’s Digital Personal Data Protection Act, 2023 (DPDP Act) and the DPDP Rules, 2025 set out how any business must collect and use personal data, with penalties that can run into hundreds of crores of rupees for the most serious failures. Investors now want to know that a startup’s growth does not rest on data practices that could become a liability.' },
     { type: 'links', title: 'Background reading on our DPDPA compliance hub', items: [
-      { label: 'The DPDP Act, 2023 explained', href: `${D}/dpdpa-act` },
+      { label: 'The DPDP Act, 2023 explained', href: `${D}/provisions` },
       { label: 'DPDP Rules, 2025 and when they apply', href: `${D}/dpdp-rules` },
       { label: 'Penalties under the DPDP Act', href: `${D}/penalties` },
     ] },

@@ -1,3 +1,4 @@
+import { dpdp, dpdpSection } from '@/lib/dpdpa';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/page/PageHero';
@@ -77,8 +78,12 @@ export default function YourRightsPage() {
           <p className={s.small} style={{ marginTop: 40 }}>
             Read the full <Link href="/privacy" style={{ color: 'var(--mint)' }}>Privacy policy</Link> and the{' '}
             <Link href="/consent-notice" style={{ color: 'var(--mint)' }}>Consent Notice</Link> (22 Indian languages). New to the DPDP Act?
-            Read <a href="https://dpdpa.businezexcellence.com/data-principal-rights" style={{ color: 'var(--mint)' }}>your rights as a Data Principal</a> on our
-            DPDPA compliance hub.
+            Read <a href={dpdp.dataPrincipalRights} style={{ color: 'var(--mint)' }}>your rights as a Data Principal</a> on our
+            DPDPA compliance hub, or go straight to the law: <a href={dpdpSection(11)} style={{ color: 'var(--mint)' }}>Section 11 (access)</a>,{' '}
+            <a href={dpdpSection(12)} style={{ color: 'var(--mint)' }}>Section 12 (correction and erasure)</a>,{' '}
+            <a href={dpdpSection(13)} style={{ color: 'var(--mint)' }}>Section 13 (grievance redressal)</a> and{' '}
+            <a href={dpdpSection(14)} style={{ color: 'var(--mint)' }}>Section 14 (nomination)</a>. Our guide to{' '}
+            <a href={dpdp.grievance} style={{ color: 'var(--mint)' }}>grievance redressal under the DPDP Act</a> explains what happens after you complain.
           </p>
         </div>
       </section>

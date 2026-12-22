@@ -4,6 +4,7 @@ import FeatureRows from '@/components/page/FeatureRows';
 import FeatureGrid from '@/components/page/FeatureGrid';
 import Statement from '@/components/sections/Statement';
 import CtaBand from '@/components/sections/CtaBand';
+import DpdpResources from '@/components/page/DpdpResources';
 import { investorsPage as p } from '@/lib/pages';
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function InvestorsPage() {
       <FeatureRows rows={p.rows} />
       <FeatureGrid {...p.benefits} dark />
       <Statement />
+      <DpdpResources set="investors" />
       <CtaBand />
     </main>
   );

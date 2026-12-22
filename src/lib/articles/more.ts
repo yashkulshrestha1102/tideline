@@ -1,4 +1,5 @@
 import type { Article } from './types';
+import { dpdp } from '@/lib/dpdpa';
 
 export const dueDiligence: Article = {
   slug: 'prepare-for-due-diligence-data-room',
@@ -39,6 +40,13 @@ export const dueDiligence: Article = {
       'Week 4: review data protection documents; write the index; fix gaps you found.',
     ] },
     { type: 'tip', title: 'Use the free checklist', text: 'Our data room checklist lists every document Indian investors typically request, folder by folder, and saves your progress as you go.' },
+    { type: 'links', title: 'Data protection documents for your data room', items: [
+      { label: 'Record of processing activities (ROPA) under the DPDP Act', href: dpdp.ropa, note: 'What it is and how to build one' },
+      { label: 'Data processing agreements under the DPDP Act', href: dpdp.dpa, note: 'For every vendor that handles user data' },
+      { label: 'Grievance officer and DPO in India', href: dpdp.grievanceOfficer, note: 'Who to appoint and where to publish it' },
+      { label: 'Data breach response under the DPDP Rules', href: dpdp.breach, note: 'Investors ask whether you have a plan' },
+      { label: 'DPDP readiness scorecard', href: dpdp.scorecard, note: 'Find gaps before the investor’s lawyers do' },
+    ] },
     { type: 'p', text: 'This article is general information, not legal advice.' },
   ],
 };
