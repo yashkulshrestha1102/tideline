@@ -12,7 +12,7 @@ Grievance Officer: Shilpi Kulshrestha · shilpi.kulshrestha@businezexcellence.co
 | 5 | Deal support engagement | Founders who engage us | Contact details, term sheet, SHA, cap table, financials, call notes | Provide engaged services, statutory filings | Consent in engagement letter; legal duty | Google Workspace | Google LLC | Engagement + statutory record period |
 | 6 | Website hosting & security | Visitors | IP, browser, pages requested | Deliver site, prevent abuse | Reasonable security safeguards | Vercel | Vercel Inc. | Vercel's log retention (short) |
 | 7 | Privacy choices (consent banner) | Visitors | Choice + receipt id, stored in visitor's browser only | Remember choice | Strictly necessary | Visitor's browser (localStorage `rd-consent`) | — | Until visitor clears it |
-| 8 | Google Fonts (optional) | Visitors who allow it | IP, browser details | Load brand typefaces | Consent via Privacy choices | — | Google LLC | Per Google |
+| 8 | Fonts | — | — | Self-hosted since 22 Dec 2026; no personal data processed | — | — | — | — |
 
 Consent evidence: every form email contains purposes, notice version, 18+ confirmation, browser time,
 server time, page and IP. These emails are the consent log and must be kept for at least 1 year.

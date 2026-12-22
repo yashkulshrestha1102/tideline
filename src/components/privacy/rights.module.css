@@ -60,7 +60,7 @@
 }
 .copy h2 {
   margin: 14px 0 0;
-  font: 400 clamp(34px, 4vw, 52px) / 1.05 var(--f-display);
+  font: 650 clamp(34px, 4vw, 52px) / 1.05 var(--f-display);
   color: var(--ink);
 }
 .copy > p {
@@ -133,7 +133,7 @@
 }
 .sent h3 {
   margin: 0;
-  font: 400 30px var(--f-display);
+  font: 650 30px var(--f-display);
   color: var(--ink);
 }
 .sent p {
@@ -169,7 +169,7 @@
 }
 .board h3 {
   margin: 0;
-  font: 400 28px var(--f-display);
+  font: 650 28px var(--f-display);
   color: var(--ink);
 }
 .board p {

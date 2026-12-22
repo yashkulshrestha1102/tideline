@@ -29,7 +29,7 @@ export default function DealSupport() {
         <ol className={styles.grid}>
           {d.items.map((it, i) => (
             <li key={it.title} className={styles.cell}>
-              <SpotlightCard tone={i % 2 ? 'teal' : 'dark'} delay={i * 0.08} className={`${styles.card} ${i % 2 ? styles.onTeal : ''}`}>
+              <SpotlightCard tone="dark" delay={i * 0.08} className={styles.card}>
                 <div className={styles.top}>
                   <span className={styles.icon}>
                     <Icon name={it.icon} size={24} />

@@ -42,7 +42,7 @@
 .quote {
   margin: 18px 0 0;
   font-family: var(--f-display);
-  font-style: italic;
+  font-style: normal;
   font-size: 22px;
   line-height: 1.35;
   color: var(--ink);

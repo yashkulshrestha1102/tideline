@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 export default function FoundersPage() {
   return (
     <main>
-      <PageHero {...p.hero} />
+      <PageHero {...p.hero} orbit="founders" />
       <FeatureRows rows={p.rows} />
       <DealSupport />
       <FeatureGrid id="founder-tools" {...p.toolkit} />
-      <Faq items={p.faq} title="Founder *questions.*" />
+      <Faq items={p.faq} title="Founder questions" />
       <CtaBand />
     </main>
   );

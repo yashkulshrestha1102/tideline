@@ -71,10 +71,10 @@ const sections: LegalSection[] = [
     title: 'Cookies, storage and Privacy choices',
     bullets: [
       'We use no advertising cookies, analytics trackers or tracking pixels, and we do not build profiles of visitors.',
-      'On your first visit a Privacy choices panel asks, purpose by purpose, before anything optional loads. Reject is as easy as Accept.',
+      'On your first visit a privacy panel explains what this site stores. Today nothing optional is used, so there is nothing to accept or reject.',
       'Strictly necessary (always on): hosting, security logs, and remembering your choice. Your choice is saved only in your own browser (local storage, key “rd-consent”) with a receipt number, the date and the notice version. We set no cookies.',
-      'Fonts from Google (optional): our typefaces load from Google Fonts only if you say yes. If you say no, the site uses your device’s own fonts and nothing is sent to Google.',
-      'You can change or withdraw your choice at any time with the “Privacy choices” button at the bottom of every page. Withdrawing takes effect immediately.',
+      'Fonts: our typefaces are hosted on our own website, so loading a page sends nothing to Google or any other font provider.',
+      'You can reopen the panel at any time with the “Privacy choices” button at the bottom of every page.',
       'Our free tools (checklists and calculators) save your progress only in your own browser’s local storage. Nothing you type into a tool is sent to us, and you can clear it with the tool’s Reset button or your browser settings.',
       'If we ever add analytics or any other optional tool, it will appear in Privacy choices and stay off until you allow it.',
     ],
@@ -153,7 +153,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       crumb="Privacy policy"
-      title="Privacy *policy.*"
+      title="Privacy policy"
       updated={NOTICE_EFFECTIVE}
       intro="How Raisedesk collects, uses, keeps and protects your personal data, and how to use your rights under India’s Digital Personal Data Protection Act, 2023."
       sections={sections}

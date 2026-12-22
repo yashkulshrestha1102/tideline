@@ -23,7 +23,6 @@ export default function Footer() {
   const [newsError, setNewsError] = useState('');
   const [sending, setSending] = useState(false);
   const [hp, setHp] = useState('');
-  const letters = brand.name.toUpperCase().split('');
 
   return (
     <footer data-section="footer" className={styles.footer}>
@@ -58,7 +57,7 @@ export default function Footer() {
                 Monthly funding insights, in your inbox
               </label>
               {joined ? (
-                <p className={styles.thanks}>Thank you — check your inbox for a confirmation.</p>
+                <p className={styles.thanks}>Thank you. Check your inbox for a confirmation.</p>
               ) : (
                 <div className={styles.newsRow}>
                   <input
@@ -118,32 +117,18 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* giant wordmark, letters rise one by one */}
-        <motion.div
-          className={styles.giant}
-          aria-hidden="true"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-20px' }}
-          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06 } } }}
-        >
-          {letters.map((l, i) => (
-            <span key={i} className={styles.giantMask}>
-              <motion.span
-                className={styles.giantLetter}
-                variants={{
-                  hidden: { y: '100%' },
-                  show: { y: '0%', transition: { duration: 1.1, ease } },
-                }}
-              >
-                {l}
-              </motion.span>
-            </span>
-          ))}
-        </motion.div>
+        {/* Where we are: a real address instead of a decorative wordmark */}
+        <div className={styles.office}>
+          <span className={styles.officeTag}>Office</span>
+          <address>
+            Businezexcellence StartX LLP · Anthurium Office Space, Sector 73, Noida, Uttar Pradesh 201307 ·{' '}
+            <a href="mailto:shilpi.kulshrestha@businezexcellence.com">shilpi.kulshrestha@businezexcellence.com</a> ·{' '}
+            <a href="tel:+918800138008">+91 88001 38008</a>
+          </address>
+        </div>
 
         <div className={styles.bottom}>
-          <span>© {new Date().getFullYear()} {brand.name} — a product of {brand.company}. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {brand.name}, a product of {brand.company}. All rights reserved.</span>
           <div className={styles.social}>
             <a href="https://www.linkedin.com/company/businezexcellence-com/" target="_blank" rel="noreferrer" aria-label="Businezexcellence on LinkedIn">
               <Icon name="linkedin" size={18} />

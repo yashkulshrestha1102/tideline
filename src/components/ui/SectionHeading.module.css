@@ -8,9 +8,9 @@
 .title {
   margin: 20px 0 0;
   font-family: var(--f-display);
-  font-weight: 400;
+  font-weight: 650;
   line-height: 1.03;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
   color: var(--ink);
 }
 .md {

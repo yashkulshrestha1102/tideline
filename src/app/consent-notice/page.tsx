@@ -15,7 +15,7 @@ export default function ConsentNoticePage() {
       <PageHero
         crumb="Consent notice"
         eyebrow="DPDP Act, 2023 · Section 5"
-        title="Before you *say yes.*"
+        title="Consent notice"
         text="What we ask for, why we need it, and how to change your mind. Read it in English or any of the 22 languages of the Eighth Schedule."
         compact
       />

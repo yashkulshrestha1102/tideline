@@ -4,16 +4,15 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { noticeLanguages } from '@/lib/consent-notice';
-import { readConsent } from '@/lib/consent';
 import { NOTICE_EFFECTIVE, NOTICE_VERSION, grievanceOfficer as g } from '@/lib/privacy';
 import s from './notice.module.css';
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/** Scripts many devices lack a font for: load a Noto font only when that language is chosen. */
+/** Scripts many devices lack a font for: self-hosted Noto fonts (see lib/fonts.ts). */
 const extraFonts: Record<string, string> = {
-  sat: 'Noto+Sans+Ol+Chiki',
-  mni: 'Noto+Sans+Meetei+Mayek',
+  sat: 'var(--font-olck)',
+  mni: 'var(--font-mtei)',
 };
 
 export default function NoticeViewer() {
@@ -26,17 +25,6 @@ export default function NoticeViewer() {
     const q = new URLSearchParams(window.location.search).get('lang');
     if (q && noticeLanguages.some((l) => l.code === q)) setCode(q);
   }, []);
-
-  useEffect(() => {
-    const family = extraFonts[code];
-    // Fetch from Google Fonts only if the visitor allowed Google Fonts in Privacy choices.
-    if (!family || !readConsent()?.choices.fonts || document.getElementById(`font-${code}`)) return;
-    const link = document.createElement('link');
-    link.id = `font-${code}`;
-    link.rel = 'stylesheet';
-    link.href = `https://fonts.googleapis.com/css2?family=${family}&display=swap`;
-    document.head.appendChild(link);
-  }, [code]);
 
   const pick = (c: string) => {
     setCode(c);
@@ -57,7 +45,7 @@ export default function NoticeViewer() {
     [t.boardHead, t.boardText],
   ];
 
-  const fontFamily = extraFonts[code] ? `'${extraFonts[code].replace(/\+/g, ' ')}', var(--f-sans)` : undefined;
+  const fontFamily = extraFonts[code] ? `${extraFonts[code]}, var(--f-sans)` : undefined;
 
   return (
     <section data-section="consent-notice" className={`section-pad ${s.section}`}>

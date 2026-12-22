@@ -16,7 +16,7 @@
   border-left: 1px solid color-mix(in srgb, var(--ink-2) 16%, transparent);
 }
 .num {
-  font-family: var(--f-elegant);
+  font-family: var(--f-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
   font-size: clamp(48px, 5vw, 72px);
   font-weight: 500;
   line-height: 1;
@@ -36,5 +36,6 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url('/images/stats-strip-dark.webp') center / cover no-repeat;
+  background: var(--deep);
+  border-block: 1px solid var(--line);
 }

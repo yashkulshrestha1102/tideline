@@ -132,7 +132,7 @@ const esg: CheckGroup[] = [
   },
 ];
 
-export const PitchDeckChecklist = () => <Checklist storageKey="rd-tool-pitch" groups={pitch} doneText="Deck complete — time to practise the story" />;
+export const PitchDeckChecklist = () => <Checklist storageKey="rd-tool-pitch" groups={pitch} doneText="Deck complete. Time to practise the story" />;
 export const DataRoomChecklist = () => <Checklist storageKey="rd-tool-dataroom" groups={dataRoom} doneText="Diligence-ready" />;
 
 export function EsgTracker() {

@@ -2,7 +2,6 @@
   color: var(--on-deep);
   scroll-margin-top: var(--nav-h);
   background:
-    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(14, 107, 98, 0.55), rgba(14, 107, 98, 0) 70%),
     linear-gradient(180deg, var(--deep-2) 0%, var(--deep-3) 100%);
 }
 .wrap {
@@ -27,7 +26,7 @@
   height: 100%;
   transform-origin: top;
   background: linear-gradient(180deg, #9ee6d2, var(--mint));
-  box-shadow: 0 0 14px rgba(158, 230, 210, 0.6);
+
 }
 .step {
   position: relative;
@@ -50,9 +49,9 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 35% 28%, #0e7a6e, #033f3b);
+  background: var(--tint);
   border: 1px solid rgba(160, 230, 210, 0.4);
-  box-shadow: 0 0 0 6px var(--deep-3), 0 0 26px rgba(43, 165, 140, 0.45);
+  box-shadow: 0 0 0 6px var(--deep-3);
   color: var(--on-deep-3);
   z-index: 2;
 }
@@ -87,7 +86,7 @@
   margin: 12px 0 0;
   font-family: var(--f-elegant);
   font-size: 32px;
-  font-weight: 500;
+  font-weight: 650;
   color: var(--on-deep-2);
 }
 .text {

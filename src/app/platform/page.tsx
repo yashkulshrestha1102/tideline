@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 export default function PlatformPage() {
   return (
     <main>
-      <PageHero {...p.hero} />
+      <PageHero {...p.hero} orbit="platform" />
       <Timeline id="how-it-works" {...p.timeline} />
       <FeatureRows rows={p.rows} />
-      <Faq items={p.faq} title="Platform *questions.*" />
+      <Faq items={p.faq} title="Platform questions" />
       <CtaBand />
     </main>
   );

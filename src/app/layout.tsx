@@ -8,13 +8,13 @@ import WaterRipple from '@/components/effects/WaterRipple';
 import DesignerCursor from '@/components/effects/DesignerCursor';
 import { effects } from '@/lib/site';
 import ConsentBanner from '@/components/privacy/ConsentBanner';
-import { consentBootScript } from '@/lib/consent';
+import { fontVariables } from '@/lib/fonts';
 import { grievanceOfficer } from '@/lib/privacy';
 import './globals.css';
 
-const shareTitle = 'Raisedesk — Capital finds its direction';
+const shareTitle = 'Raisedesk: investors who fit your round';
 const shareText =
-  'AI-powered matching that connects ambitious founders with aligned investors. A product of Businezexcellence StartX LLP.';
+  'Founder–investor matching for Indian startups, pre-seed to Series A, with deal support from a corporate law team. A product of Businezexcellence StartX LLP.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -75,10 +75,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" style={{ colorScheme: 'dark' }}>
+    <html lang="en" className={fontVariables} style={{ colorScheme: 'dark' }}>
       <head>
-        {/* Google Fonts load only after the visitor allows them (see Privacy choices). */}
-        <script dangerouslySetInnerHTML={{ __html: consentBootScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(orgJsonLd) }} />
       </head>
       <body>

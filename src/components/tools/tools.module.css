@@ -2,7 +2,6 @@
 .head {
   padding: calc(var(--nav-h) + 60px) var(--gutter) 30px;
   background:
-    radial-gradient(50% 70% at 80% 0%, color-mix(in srgb, var(--teal) 16%, transparent), transparent 70%),
     var(--bg);
 }
 .headInner,
@@ -32,7 +31,7 @@
 }
 .title {
   margin: 18px 0 0;
-  font: 400 clamp(36px, 5vw, 58px) / 1.08 var(--f-display);
+  font: 650 clamp(36px, 5vw, 58px) / 1.08 var(--f-display);
   color: var(--ink);
 }
 .lede {
@@ -61,7 +60,7 @@
 .how h2,
 .related h2 {
   margin: 0;
-  font: 400 clamp(28px, 3vw, 38px) var(--f-display);
+  font: 650 clamp(28px, 3vw, 38px) var(--f-display);
   color: var(--ink);
 }
 .how ol {
@@ -174,7 +173,7 @@
 .stat b {
   display: block;
   margin-top: 6px;
-  font: 400 30px / 1.1 var(--f-display);
+  font: 650 30px / 1.1 var(--f-display);
   color: var(--ink);
 }
 .stat span {
@@ -286,7 +285,7 @@
   color: var(--muted);
 }
 .progressRow b {
-  font: 400 28px var(--f-display);
+  font: 650 28px var(--f-display);
   color: var(--ink);
 }
 .group {

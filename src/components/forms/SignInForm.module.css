@@ -12,14 +12,14 @@
   min-height: 520px;
   border-radius: 32px;
   overflow: hidden;
-  background: linear-gradient(160deg, var(--teal), var(--deep-3));
+  background: #0F2925;
+  border: 1px solid var(--line);
 }
 .artImg {
   position: absolute;
-  inset: -5%;
-  opacity: 0.55;
-  mix-blend-mode: screen;
-  animation: tl-float 12s ease-in-out infinite;
+  inset: 6% 6% auto auto;
+  width: 78%;
+  opacity: 0.9;
 }
 .artCopy {
   position: absolute;
@@ -53,7 +53,7 @@
 .title {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 400;
+  font-weight: 650;
   font-size: clamp(42px, 4.4vw, 64px);
   color: var(--ink);
 }

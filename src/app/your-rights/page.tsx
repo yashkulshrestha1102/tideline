@@ -20,7 +20,7 @@ export default function YourRightsPage() {
       <PageHero
         crumb="Your data rights"
         eyebrow="DPDP Act, 2023"
-        title="Your data, *your call.*"
+        title="Your data rights"
         text="See what we hold, fix it, delete it, withdraw consent or raise a grievance. Free, and as easy as giving consent was."
         primary={{ label: 'Make a request', href: '#request' }}
         secondary={{ label: 'Contact the Grievance Officer', href: '#grievance' }}

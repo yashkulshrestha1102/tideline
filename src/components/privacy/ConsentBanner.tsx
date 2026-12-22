@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   OPEN_CONSENT_EVENT,
-  applyFonts,
   readConsent,
   saveConsent,
   type Choices,
@@ -20,23 +19,22 @@ const T = {
     title: 'We value your privacy',
     body1: 'We use only ',
     bodyStrong1: 'strictly necessary storage',
-    body2: ' to make this website work. With your permission, we also load our typefaces from ',
-    bodyStrong2: 'Google Fonts',
-    body3: ', which shares your IP address and browser details with Google LLC (USA). This stays ',
-    bodyStrong3: 'off',
-    body4: ' unless you choose “Accept All”. We use no advertising or analytics trackers. Read our ',
+    body2: ' to make this website work. Our fonts are hosted on our own servers and we use ',
+    bodyStrong2: 'no advertising or analytics trackers',
+    body3: ', so browsing this site shares nothing with third parties. Forms send data only when you submit them, with your ',
+    bodyStrong3: 'consent',
+    body4: '. Read our ',
     policy: 'Privacy Policy',
     and: ' and ',
     notice: 'Consent Notice',
     manage: 'Manage Preferences',
-    reject: 'Reject Non-Essential',
-    accept: 'Accept All',
+    accept: 'OK, understood',
     prefsTitle: 'Privacy Preferences',
     necessary: 'Strictly Necessary',
     necessaryText: 'Hosting, security logs and remembering your choice on this device. These cannot be turned off.',
     always: 'Always On',
-    fonts: 'Fonts from Google',
-    fontsText: 'Loads our brand typefaces from Google Fonts (Google LLC, USA). Optional. If off, the site uses your device’s own fonts.',
+    none: 'Optional features',
+    noneText: 'None. We do not use analytics, advertising or social media trackers. If we ever add one, we will ask you first.',
     save: 'Save Preferences',
     settings: 'Privacy settings',
     receipt: 'Consent receipt',
@@ -45,23 +43,22 @@ const T = {
     title: 'हम आपकी गोपनीयता का सम्मान करते हैं',
     body1: 'इस वेबसाइट को चलाने के लिए हम केवल ',
     bodyStrong1: 'अत्यंत आवश्यक स्टोरेज',
-    body2: ' का उपयोग करते हैं। आपकी अनुमति से हम ',
-    bodyStrong2: 'Google Fonts',
-    body3: ' से अपने फ़ॉन्ट भी लोड करते हैं, जिससे आपका IP पता और ब्राउज़र विवरण Google LLC (USA) के साथ साझा होता है। जब तक आप “सभी स्वीकार करें” नहीं चुनते, यह ',
-    bodyStrong3: 'बंद',
-    body4: ' रहता है। हम कोई विज्ञापन या एनालिटिक्स ट्रैकर उपयोग नहीं करते। पढ़ें: ',
+    body2: ' का उपयोग करते हैं। हमारे फ़ॉन्ट हमारे अपने सर्वर पर हैं और हम ',
+    bodyStrong2: 'कोई विज्ञापन या एनालिटिक्स ट्रैकर',
+    body3: ' उपयोग नहीं करते, इसलिए साइट देखने पर कोई जानकारी किसी तीसरे पक्ष को नहीं जाती। फ़ॉर्म में डेटा केवल आपकी ',
+    bodyStrong3: 'सहमति',
+    body4: ' से, सबमिट करने पर ही भेजा जाता है। पढ़ें: ',
     policy: 'गोपनीयता नीति',
     and: ' और ',
     notice: 'सहमति सूचना',
     manage: 'प्राथमिकताएँ चुनें',
-    reject: 'वैकल्पिक अस्वीकार करें',
-    accept: 'सभी स्वीकार करें',
+    accept: 'ठीक है, समझ गया',
     prefsTitle: 'गोपनीयता प्राथमिकताएँ',
     necessary: 'अत्यंत आवश्यक',
     necessaryText: 'होस्टिंग, सुरक्षा लॉग और इस डिवाइस पर आपका विकल्प याद रखना। इन्हें बंद नहीं किया जा सकता।',
     always: 'हमेशा चालू',
-    fonts: 'Google से फ़ॉन्ट',
-    fontsText: 'Google Fonts (Google LLC, USA) से हमारे ब्रांड फ़ॉन्ट लोड करता है। वैकल्पिक। बंद होने पर साइट आपके डिवाइस के फ़ॉन्ट उपयोग करेगी।',
+    none: 'वैकल्पिक सुविधाएँ',
+    noneText: 'कोई नहीं। हम एनालिटिक्स, विज्ञापन या सोशल मीडिया ट्रैकर उपयोग नहीं करते। यदि कभी जोड़ेंगे, तो पहले आपसे पूछेंगे।',
     save: 'प्राथमिकताएँ सहेजें',
     settings: 'गोपनीयता सेटिंग्स',
     receipt: 'सहमति रसीद',
@@ -111,7 +108,7 @@ export default function ConsentBanner() {
   const [open, setOpen] = useState(false);
   const [prefs, setPrefs] = useState(false);
   const [lang, setLang] = useState<Lang>('en');
-  const [choices, setChoices] = useState<Choices>({ fonts: false });
+  const [choices, setChoices] = useState<Choices>({});
   const [last, setLast] = useState<StoredConsent | null>(null);
   const t = T[lang];
 
@@ -120,7 +117,6 @@ export default function ConsentBanner() {
     if (stored) {
       setLast(stored);
       setChoices(stored.choices);
-      applyFonts(stored.choices.fonts);
     } else {
       if (navigator.language?.toLowerCase().startsWith('hi')) setLang('hi');
       setOpen(true);
@@ -141,7 +137,6 @@ export default function ConsentBanner() {
 
   const decide = (c: Choices) => {
     const rec = saveConsent(c, lang);
-    applyFonts(c.fonts);
     setChoices(c);
     setLast(rec);
     setOpen(false);
@@ -152,30 +147,6 @@ export default function ConsentBanner() {
 
   return (
     <>
-      {/* Always-available button once the banner is closed (change or withdraw consent any time). */}
-      <AnimatePresence>
-        {!open && (
-          <motion.button
-            key="settings"
-            type="button"
-            className={s.floating}
-            onClick={() => {
-              setPrefs(true);
-              setOpen(true);
-            }}
-            aria-label={t.settings}
-            title={t.settings}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.4, ease }}
-          >
-            <IconShield />
-            <span>{t.settings}</span>
-          </motion.button>
-        )}
-      </AnimatePresence>
-
       <AnimatePresence>
         {open && (
           <motion.section
@@ -220,11 +191,7 @@ export default function ConsentBanner() {
                   <button type="button" className={s.btn} onClick={() => setPrefs((p) => !p)} aria-expanded={prefs}>
                     <IconSliders /> {t.manage} <IconChevron up={prefs} />
                   </button>
-                  {/* Reject is as easy and as visible as Accept. */}
-                  <button type="button" className={s.btn} onClick={() => decide({ fonts: false })}>
-                    <IconX /> {t.reject}
-                  </button>
-                  <button type="button" className={`${s.btn} ${s.btnPrimary}`} onClick={() => decide({ fonts: true })}>
+                  <button type="button" className={`${s.btn} ${s.btnPrimary}`} onClick={() => decide({})}>
                     <IconCheck /> {t.accept}
                   </button>
                 </div>
@@ -250,21 +217,13 @@ export default function ConsentBanner() {
                         </div>
                         <span className={s.always}>{t.always}</span>
                       </div>
-                      <label className={s.card}>
+                      <div className={s.card}>
                         <span className={s.cardIcon}><IconType /></span>
                         <div className={s.cardText}>
-                          <b>{t.fonts}</b>
-                          <p>{t.fontsText}</p>
+                          <b>{t.none}</b>
+                          <p>{t.noneText}</p>
                         </div>
-                        <input
-                          type="checkbox"
-                          role="switch"
-                          className={s.switch}
-                          checked={choices.fonts}
-                          onChange={(e) => setChoices({ fonts: e.target.checked })}
-                          aria-label={t.fonts}
-                        />
-                      </label>
+                      </div>
                     </div>
                     <div className={s.saveRow}>
                       {last && (

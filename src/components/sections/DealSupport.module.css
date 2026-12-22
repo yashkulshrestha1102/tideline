@@ -1,6 +1,5 @@
 .section {
   background:
-    radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--teal) 14%, transparent), transparent 70%),
     var(--bg);
   scroll-margin-top: var(--nav-h);
 }
@@ -47,12 +46,12 @@
 .num {
   font-family: var(--f-display);
   font-size: 30px;
-  font-style: italic;
+  font-style: normal;
   color: color-mix(in srgb, var(--ink-2) 28%, transparent);
 }
 .title {
   margin: 26px 0 0;
-  font: 400 26px / 1.2 var(--f-display);
+  font: 650 26px / 1.2 var(--f-display);
   color: var(--ink);
 }
 .text {

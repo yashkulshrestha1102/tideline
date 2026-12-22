@@ -17,10 +17,11 @@ export default function ToolsPage() {
   return (
     <main>
       <PageHero
+        orbit="home"
         crumb="Tools"
         eyebrow="Free founder toolkit"
-        title="Plan the raise like a *CFO.*"
-        text="Eight free tools for founders and investors. No sign-up, and everything runs in your browser — nothing you type is sent to us."
+        title="Free fundraising tools for founders"
+        text="Eight free tools for founders and investors. No sign-up, and everything runs in your browser. Nothing you type is sent to us."
         compact
       />
       <section className={s.toolWrap}>

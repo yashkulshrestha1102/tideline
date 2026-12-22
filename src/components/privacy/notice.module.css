@@ -81,7 +81,7 @@
 }
 .notice:lang(en) .title {
   font-family: var(--f-display);
-  font-weight: 400;
+  font-weight: 650;
 }
 .intro {
   margin: 18px 0 0;

@@ -1,6 +1,6 @@
 // ------------------------------------------------------------
 // Copy for the inner pages. Edit text here.
-// *word* = italic sea-green accent in headings.
+// Keep headings plain: no accent words, no "X, not Y" lines.
 // ------------------------------------------------------------
 import type { FeatureRow } from '@/components/page/FeatureRows';
 import type { GridItem } from '@/components/page/FeatureGrid';
@@ -12,17 +12,17 @@ export const platformPage = {
   hero: {
     crumb: 'The Platform',
     eyebrow: 'The Platform',
-    title: 'Fundraising, *engineered* for clarity.',
-    text: 'From your first profile to a signed term sheet, every step of the raise in one calm, intelligent place. Now in early access.',
+    title: 'How a round runs on Raisedesk',
+    text: 'From your first profile to the closing filings: who does what at each step, and what you get. Now in early access.',
     primary: { label: 'Get matched', href: '/get-matched' },
     secondary: { label: 'Talk to our team', href: '/contact' },
   },
   timeline: {
     eyebrow: 'How it works',
-    title: 'Six steps from *idea* to *investment.*',
+    title: 'Six steps from profile to closing',
     text: 'How a round moves through Raisedesk. During early access our team runs matching and introductions with you, step by step.',
     steps: [
-      { icon: 'bulb', href: '/get-matched', tag: 'Step 1', title: 'Build your profile', text: 'A short guided form captures your company, stage, sectors and round — no deck needed to start.' },
+      { icon: 'bulb', href: '/get-matched', tag: 'Step 1', title: 'Build your profile', text: 'A short guided form captures your company, stage, sectors and round. No deck needed to start.' },
       { icon: 'search', href: '/tools/investor-fit', tag: 'Step 2', title: 'Get your shortlist', text: 'Our AI scores every investor on stage, sector, ticket size, geography and ESG fit.' },
       { icon: 'handshake', href: '/insights/warm-intros-vs-cold-outreach', tag: 'Step 3', title: 'Warm introductions', text: 'Investors opt in after reading your summary, so every intro starts with mutual interest.' },
       { icon: 'video', href: '/tools/pitch-deck-checklist', tag: 'Step 4', title: 'Pitch with insight', text: 'Run live sessions in the pitch room and see which slides held attention.' },
@@ -35,23 +35,23 @@ export const platformPage = {
       id: 'ai-matching',
       link: { label: 'Try the investor fit score', href: '/tools/investor-fit' },
       eyebrow: 'AI matching',
-      title: 'Scores you can *read*, not just trust.',
+      title: 'Five reasons behind every score',
       text: 'Every match comes with a transparent breakdown, so you know why an investor fits and what to sharpen before you pitch.',
-      bullets: ['Thesis-level matching, not keyword filters', 'Five weighted fit factors', 'Scores refresh as your metrics grow'],
+      bullets: ['Matched on each investor’s thesis and past deals', 'Stage 30%, sector 25%, cheque 20%, geography 15%, ESG 10%', 'Scores refresh as your metrics grow'],
       visual: 'score',
     },
     {
       id: 'security',
       link: { label: 'How we protect your data', href: '/privacy' },
       eyebrow: 'Security',
-      title: 'Built like a *vault*, feels like a *workspace.*',
+      title: 'Your data stays with us until you approve an introduction',
       text: 'Your data is protected at every step and handled under India’s DPDP Act, with you in control of who sees what and when.',
       bullets: ['Encryption in transit (HTTPS) and at rest', 'Nothing shared with an investor without your approval', 'Consent you can withdraw at any time'],
       visual: 'shield',
     },
   ] satisfies FeatureRow[],
   faq: [
-    { q: 'Who can join Raisedesk?', a: 'Founders raising from pre-seed to Series A, and investors — angels, funds, family offices and corporate VCs — who want curated, thesis-matched deal flow. You must be 18 or older.' },
+    { q: 'Who can join Raisedesk?', a: 'Founders raising from pre-seed to Series A, and investors (angels, funds, family offices and corporate VCs) who want curated, thesis-matched deal flow. You must be 18 or older.' },
     { q: 'What is early access?', a: 'Raisedesk is opening in stages. Early members get matching and warm introductions run by our team first; workspace tools such as the pitch room and data room roll out to them next.' },
     { q: 'How is my data used for matching?', a: 'Only to compute fit scores and show you relevant investors. You control what investors can see before and after an introduction.' },
     { q: 'Can I use Raisedesk alongside my own network?', a: 'Yes. You can add investors you already know and track every conversation in one pipeline.' },
@@ -63,8 +63,8 @@ export const foundersPage = {
   hero: {
     crumb: 'For Founders',
     eyebrow: 'For Founders',
-    title: 'Raise with *focus*, not friction.',
-    text: 'One profile, a ranked list of aligned investors, and the tools to pitch, share and close — all in one place.',
+    title: 'Raising pre-seed to Series A in India? Start here.',
+    text: 'One profile, a ranked list of investors who fit, free tools to prepare, and a legal team to help you close.',
     primary: { label: 'Apply free', href: '/get-matched' },
     secondary: { label: 'How it works', href: '/platform#how-it-works' },
   },
@@ -73,7 +73,7 @@ export const foundersPage = {
       id: 'founder-profile',
       link: { label: 'Build your profile', href: '/get-matched' },
       eyebrow: 'Your profile',
-      title: 'Tell your story *once.*',
+      title: 'Tell your story once',
       text: 'A guided profile turns your vision and metrics into an investor-ready summary that powers every match.',
       bullets: ['Guided questions, no deck required', 'Profile strength score with tips', 'Auto-generated one-page summary'],
       visual: 'profile',
@@ -83,7 +83,7 @@ export const foundersPage = {
       link: { label: 'Use the pitch deck checklist', href: '/tools/pitch-deck-checklist' },
       status: 'Rolling out',
       eyebrow: 'Pitch room',
-      title: 'Know which slides *landed.*',
+      title: 'See which slides held attention',
       text: 'Present live or share asynchronously, answer questions in context and see engagement slide by slide.',
       bullets: ['Live sessions with Q&A', 'Slide-level attention analytics', 'Shareable, trackable deck links'],
       visual: 'pitch',
@@ -93,7 +93,7 @@ export const foundersPage = {
       link: { label: 'Use the data room checklist', href: '/tools/data-room-checklist' },
       status: 'Rolling out',
       eyebrow: 'Data room',
-      title: 'Diligence without the *chaos.*',
+      title: 'A data room investors can find their way around',
       text: 'A permissioned data room with a live checklist, so investors find what they need and you see what they viewed.',
       bullets: ['Folder-level permissions', 'View tracking per investor', 'Request checklist with status'],
       visual: 'data',
@@ -101,7 +101,7 @@ export const foundersPage = {
   ] satisfies FeatureRow[],
   toolkit: {
     eyebrow: 'Founder toolkit',
-    title: 'Plan the raise like a *CFO.*',
+    title: 'Free tools for the numbers investors ask about',
     text: 'Free tools you can use right now. All eight are on the tools page.',
     items: [
       { icon: 'drop', href: '/tools/runway-calculator', title: 'Burn-rate analyzer', text: 'Runway, burn and the month your round must close.' },
@@ -125,8 +125,8 @@ export const investorsPage = {
   hero: {
     crumb: 'For Investors',
     eyebrow: 'For Investors',
-    title: 'Deal flow, *distilled* to your thesis.',
-    text: 'Pre-screened startups scored against what you actually invest in — with structured data and diligence-ready rooms.',
+    title: 'Startups matched to your cheque size, sector and stage',
+    text: 'Every startup completes a structured profile and is scored against your mandate before it reaches you.',
     primary: { label: 'Join as an investor', href: '/get-matched' },
     secondary: { label: 'Talk to our team', href: '/contact' },
   },
@@ -135,8 +135,8 @@ export const investorsPage = {
       id: 'deal-flow',
       link: { label: 'Share your thesis', href: '/get-matched' },
       eyebrow: 'Curated deal flow',
-      title: 'Only the companies that *fit.*',
-      text: 'A shortlist of startups ranked by fit, so your team spends time on conversations, not filtering.',
+      title: 'A ranked shortlist of startups',
+      text: 'Startups ranked by fit, so your team spends its time on conversations.',
       bullets: ['Ranked by thesis fit', 'Structured, comparable profiles', 'Save, share and assign to partners'],
       visual: 'deals',
     },
@@ -144,7 +144,7 @@ export const investorsPage = {
       id: 'thesis',
       link: { label: 'Try the fit score', href: '/tools/investor-fit' },
       eyebrow: 'Thesis matching',
-      title: 'Teach the AI how *you* invest.',
+      title: 'Tell us your thesis once',
       text: 'Set stage, sectors, ticket size and geography once. Matching sharpens as you tell us which companies you pass on and why.',
       bullets: ['Multi-fund and multi-partner theses', 'Impact and ESG preferences', 'Improves with your feedback'],
       visual: 'thesis',
@@ -154,7 +154,7 @@ export const investorsPage = {
       link: { label: 'Use the diligence checklist', href: '/tools/data-room-checklist' },
       status: 'Rolling out',
       eyebrow: 'Due diligence',
-      title: 'Diligence in *one* *place.*',
+      title: 'Diligence requests in one list',
       text: 'Request documents, track responses and collaborate with your team inside each company’s data room.',
       bullets: ['Request lists with status', 'Team notes and ratings', 'Exportable diligence reports'],
       visual: 'data',
@@ -162,10 +162,10 @@ export const investorsPage = {
   ] satisfies FeatureRow[],
   benefits: {
     eyebrow: 'Why investors use Raisedesk',
-    title: 'Less noise. *Better* *signal.*',
+    title: 'Why investors use Raisedesk',
     items: [
       { icon: 'filter', href: '/get-matched', title: 'Pre-screened', text: 'Every company completes a structured profile before it reaches you.' },
-      { icon: 'target', href: '/tools/investor-fit', title: 'Thesis-first', text: 'Matches reflect your mandate, not a keyword search.' },
+      { icon: 'target', href: '/tools/investor-fit', title: 'Thesis-first', text: 'Matches follow your mandate: stage, sector, cheque size and geography.' },
       { icon: 'users', href: '/contact', title: 'Team workflows', text: 'Assign deals, leave notes and keep partners aligned.' },
       { icon: 'eye', href: '/tools/data-room-checklist', title: 'Full visibility', text: 'Metrics, documents and history in one view.' },
       { icon: 'shield', href: '/privacy', title: 'Confidential', text: 'Granular access and audit trails on every room.' },
@@ -179,8 +179,8 @@ export const insightsPage = {
   hero: {
     crumb: 'Insights',
     eyebrow: 'Insights',
-    title: 'Notes from the *desk.*',
-    text: 'Practical guides on raising capital — written for founders and investors.',
+    title: 'Guides for founders raising in India',
+    text: 'Practical guides on rounds, term sheets, SHAs and diligence, written by our corporate law team.',
   },
 };
 
@@ -189,19 +189,19 @@ export const aboutPage = {
   hero: {
     crumb: 'About',
     eyebrow: 'About Raisedesk',
-    title: 'We help capital find its *direction.*',
-    text: 'Raisedesk is built by Businezexcellence StartX LLP so great companies don’t stall for want of the right investor — and great investors don’t miss them.',
+    title: 'Built by a company secretarial practice in Noida',
+    text: 'Raisedesk is a product of Businezexcellence StartX LLP. We built it after years of seeing good companies stall because they were talking to the wrong investors.',
   },
   mission:
-    'Fundraising is still built on who you know. We think it should be built on *fit* — on whether a founder and an investor truly belong in the same round. Raisedesk uses AI to make that fit *visible*, *explainable* and *fast.*',
+    'Fundraising in India still runs on who you know. Raisedesk matches founders and investors on fit instead: stage, sector, cheque size, geography and impact, with a person from our team checking every match.',
   values: {
     eyebrow: 'What we believe',
-    title: 'Principles that *guide* us.',
+    title: 'What we promise',
     items: [
-      { icon: 'eye', href: '/tools/investor-fit', title: 'Transparency', text: 'Every score is explainable. No black boxes.' },
-      { icon: 'handshake', href: '/insights/warm-intros-vs-cold-outreach', title: 'Mutual fit', text: 'Introductions only happen when both sides opt in.' },
-      { icon: 'shield', href: '/your-rights', title: 'Trust', text: 'Founder data is protected and always under their control.' },
-      { icon: 'leaf', href: '/tools/esg-tracker', title: 'Long-term impact', text: 'We weight sustainability into how capital is matched.' },
+      { icon: 'eye', href: '/tools/investor-fit', title: 'Every score is explained', text: 'You see the five factors and their weights. Try them in the fit score tool.' },
+      { icon: 'handshake', href: '/insights/warm-intros-vs-cold-outreach', title: 'Both sides opt in', text: 'We introduce you only after the investor has read your summary and said yes.' },
+      { icon: 'shield', href: '/your-rights', title: 'Your data, your call', text: 'Correct, export or delete your data any time from the Your data rights page.' },
+      { icon: 'leaf', href: '/tools/esg-tracker', title: 'Impact counts', text: 'ESG fit is one of the five factors in every match score.' },
     ] satisfies GridItem[],
   },
   numbers: [
@@ -226,7 +226,7 @@ export const contactPage = {
   hero: {
     crumb: 'Contact',
     eyebrow: 'Contact',
-    title: 'Let’s *talk.*',
+    title: 'Talk to the team',
     text: 'Questions about the platform, early access, partnerships or press? We read every message and reply by email.',
   },
   channels: [

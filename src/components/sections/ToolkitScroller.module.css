@@ -2,7 +2,6 @@
   position: relative;
   padding: clamp(90px, 10vw, 150px) var(--gutter);
   background:
-    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(14, 107, 98, 0.5), rgba(14, 107, 98, 0) 70%),
     linear-gradient(180deg, var(--deep-2) 0%, var(--deep-3) 100%);
   color: var(--on-deep);
 }
@@ -15,7 +14,7 @@
   margin: 18px 0 0;
   max-width: 760px;
   font-family: var(--f-display);
-  font-weight: 400;
+  font-weight: 650;
   font-size: clamp(36px, 4.4vw, 68px);
   line-height: 1.03;
   color: var(--on-deep-2);
@@ -50,7 +49,7 @@
   color: #f6fbf8;
 }
 .num {
-  font-family: var(--f-elegant);
+  font-family: var(--f-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
   font-size: 18px;
   font-weight: 600;
   opacity: 0.6;
@@ -71,7 +70,7 @@
 .cardTitle {
   margin: 26px 0 0;
   font-family: var(--f-display);
-  font-weight: 400;
+  font-weight: 650;
   font-size: clamp(26px, 2.2vw, 34px);
   line-height: 1.1;
 }
